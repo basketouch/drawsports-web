@@ -79,6 +79,7 @@
             </a>
           </div>
         </div>
+      <p><a href="#avisos">Get notified when DrawSports 5.0 launches</a></p>
       </header>
 
       <section class="video-section">
@@ -351,6 +352,18 @@
       <section class="tagline-section">
         <p class="tagline">Faster, smarter with DrawSports.</p>
       </section>
+    <section id="avisos" class="container" aria-labelledby="signup-title" style="padding:2rem 1rem;text-align:center">
+        <h2 id="signup-title">Get notified when DrawSports 5.0 launches</h2>
+        <form id="basketouch-signup" method="post" action="/api/waitlist" style="max-width:32rem;margin:1rem auto;display:grid;gap:1rem">
+          <input type="email" name="email" required autocomplete="email" maxlength="254" aria-label="Email" placeholder="Email" style="width:100%;box-sizing:border-box;font:inherit;padding:.9em;border-radius:.7rem;border:1px solid #888;background:transparent;color:inherit">
+          <input type="text" name="website" hidden autocomplete="off" tabindex="-1">
+          <label style="text-align:left;font-size:.9rem"><input type="checkbox" name="common"> I also want email updates from Basketouch about DrawSports and CutSports.</label>
+          <button type="submit" class="btn btn-primary">Notify me</button>
+          <small><a href="https://basketouch.com/privacy-policy">Privacy</a> · Unsubscribe at any time.</small>
+          <span role="status" aria-live="polite"></span>
+        </form>
+      </section>
+      <script defer src="/js/basketouch-signup.js"></script>
     </main>
 
     <footer class="site-footer">
