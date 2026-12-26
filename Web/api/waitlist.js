@@ -14,6 +14,8 @@ module.exports = async function waitlist(req, res) {
   if (!b || JSON.stringify(b).length > 4096 || b.website) return fail(400, "invalid_request");
   const email = typeof b.email === "string" ? b.email.trim().toLowerCase() : "";
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "invalid_email");
+  const name = typeof b.name === "string" ? b.name.trim().normalize("NFC").replace(/ +/g," ") : "";
+  if (!/^[\p{L}][\p{L}\p{M} ’'.·\-]{0,59}$/u.test(name)) return fail(400, "invalid_name");
   const key = process.env.DRAWSPORTS_WAITLIST_INGEST_KEY?.trim();
   if (!key) return fail(503, "waitlist_unconfigured");
   const ip = req.headers["x-real-ip"] || req.socket?.remoteAddress || "unknown";
@@ -33,11 +35,7 @@ module.exports = async function waitlist(req, res) {
   // Recording a request must never reset a lifecycle, an opt-out or a stored preference.
   const event = { project, email, event_type: "contact_upsert", event_id: eventId,
     source: project + "_web_waitlist", preferred_language: language, occurred_at: new Date().toISOString(), payload };
-  if (typeof b.name === "string" && b.name.trim()) {
-    const [first,...rest] = b.name.trim().slice(0,80).split(/\s+/);
-    event.first_name = first;
-    if (rest.length) event.last_name = rest.join(" ");
-  }
+  event.first_name = name;
   try {
     const upstream = await fetch("https://hub.basketouch.com/api/contacts/events", {
       method: "POST", redirect: "error", signal: AbortSignal.timeout(8000),

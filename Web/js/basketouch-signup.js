@@ -9,10 +9,16 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (btn.disabled) return;
+    const name = form.elements.name.value.trim().normalize("NFC");
+    if (!/^[\p{L}][\p{L}\p{M} ’'.·\-]{0,59}$/u.test(name)) {
+      status.textContent = en ? "Enter your first name." : "Escribe tu nombre.";
+      form.elements.name.focus();
+      return;
+    }
     btn.disabled = true;
     status.textContent = en ? "Saving…" : "Guardando…";
     try {
-      const body = { email: form.elements.email.value, website: form.elements.website.value,
+      const body = { name, email: form.elements.email.value, website: form.elements.website.value,
         language: en ? "en" : "es", common: form.elements.common.checked,
         requestId: requestId ||= crypto.randomUUID() };
       const params = new URLSearchParams(location.search);
