@@ -148,10 +148,11 @@
         var kindNow = pageKind() || "other";
         if (target) {
           var href = target.getAttribute("href") || "";
+          if (href.includes("l=en-GB"))return;
           if (href.indexOf("apps.apple.com") !== -1) {
             send("download_clicked", { page_kind: kindNow });
             send("cta_clicked", { cta_name: "download", page_kind: kindNow });
-          } else if (href.indexOf("cutsports.app/pricing") !== -1) {
+          } else if (href.includes("cutsports.app/pricing") || href.includes("/pro/planes")) {
             send("cta_clicked", { cta_name: "pricing", page_kind: kindNow });
           }
         }

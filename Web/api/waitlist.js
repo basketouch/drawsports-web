@@ -25,16 +25,21 @@ module.exports = async function waitlist(req, res) {
   if (++limits.get(ip).count > 12) return fail(429, "slow_down");
   const language = b.language === "en" ? "en" : "es";
   const requestId = /^[a-f0-9-]{36}$/i.test(b.requestId || "") ? b.requestId : randomUUID();
-  const common = b.common === true;
-  const eventId = createHmac("sha256", key).update(JSON.stringify([project,email,language,requestId,common])).digest("hex");
-  const payload = { contact_list: list, funnel: "waitlist", notice: list + "-v1-" + language };
+  const kind=b.kind??"waitlist";
+  if(!["waitlist","club","academy"].includes(kind))return fail(400,"kind");
+  const club=typeof b.club==="string"?b.club.trim().normalize("NFC"):"";
+  if(kind==="club"&&(!club||club.length>90||/[\x00-\x1f<>]/.test(club)||!["3","5","6+"].includes(b.seats)))return fail(400,"club");
+  const common=kind==="waitlist"&&b.common===true;
+  const eventId = createHmac("sha256", key).update(JSON.stringify(kind==="waitlist"?[project,email,language,requestId,common]:[project,email,language,requestId,kind,club,b.seats])).digest("hex");
+  const payload = kind==="waitlist"?{ contact_list: list, funnel: "waitlist", notice: list + "-v1-" + language }:
+    {funnel:kind,notice:"drawsports-"+kind+"-v1-"+language,...(kind==="club"?{club,seats:b.seats}:{})};
   if (common) payload.common_notice = "basketouch-apps-v1-" + language;
   for (const k of ["utm_source","utm_medium","utm_campaign","utm_content"]) {
     if (typeof b[k] === "string" && /^[a-z0-9][a-z0-9_-]{0,119}$/i.test(b[k])) payload[k] = b[k].toLowerCase();
   }
   // Recording a request must never reset a lifecycle, an opt-out or a stored preference.
   const event = { project, email, event_type: "contact_upsert", event_id: eventId,
-    source: project + "_web_waitlist", preferred_language: language, occurred_at: new Date().toISOString(), payload };
+    source: project + "_web_"+kind, preferred_language: language, occurred_at: new Date().toISOString(), payload };
   event.first_name = name;
   try {
     const upstream = await fetch("https://hub.basketouch.com/api/contacts/events", {
