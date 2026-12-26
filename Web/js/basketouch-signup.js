@@ -4,6 +4,33 @@
   const en = document.documentElement.lang.startsWith("en");
   const btn = form.querySelector("button");
   const status = form.querySelector("[role=status]");
+  // Copy is optional. The local form always owns validation and consent.
+  const project = "drawsports";
+  async function loadCopy() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    try {
+      const response = await fetch("https://hub.basketouch.com/api/marketing/formulario?project=" + project, {
+        credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal
+      });
+      if (!response.ok) return;
+      const config = await response.json();
+      const copy = config?.[en ? "en" : "es"];
+      const title = document.getElementById("signup-title");
+      if (config?.project !== project || !title || !copy || btn.disabled ||
+          typeof copy.title !== "string" || !copy.title.trim() || copy.title.length > 100 ||
+          typeof copy.subtitle !== "string" || copy.subtitle.length > 220 ||
+          typeof copy.button !== "string" || !copy.button.trim() || copy.button.length > 40) return;
+      title.textContent = copy.title;
+      btn.textContent = copy.button;
+      if (copy.subtitle.trim()) {
+        const description = document.createElement("p");
+        description.textContent = copy.subtitle;
+        title.after(description);
+      }
+    } finally { clearTimeout(timeout); }
+  }
+  loadCopy().catch(() => {}); // Keep the original localized HTML if Hub is unavailable.
   let requestId;
   form.addEventListener("input", () => { requestId = null; status.textContent = ""; });
   form.addEventListener("submit", async e => {
