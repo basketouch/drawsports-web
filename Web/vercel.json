@@ -1,5 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/baja",
+      "destination": "https://hub.basketouch.com/api/communications/unsubscribe"
+    }
+  ],
   "redirects": [
     {
       "source": "/pro",
