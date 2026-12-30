@@ -309,7 +309,7 @@ function proposal(){
  const names=L(['Pausa','Seguimiento','Análisis','Proyección','Pizarra','Voz','Exportación'],['Freeze frame','Tracking','Analysis','Projection','Whiteboard','Voice','Export'])
  const heads=L(['Convierte un instante en una explicación','Haz visible lo que ocurre lejos del balón','Encuentra las jugadas que necesitas','Convierte el vestuario en una sala de vídeo','Dibuja la solución','Tu explicación, incluso cuando no estás','Lleva la corrección hasta el jugador'],['Pause before the pass','Reveal the action away from the ball','Find the plays that matter','Turn the locker room into a film room','Draw the solution','Coach beyond practice with your voice','Share the adjustment'])
  const desc=L(['Pregunta a tu equipo quién queda libre. Dibuja la línea de pase y deja correr el vídeo para comprobar la respuesta.','Destaca al jugador que abandona la esquina. Sigue su recorrido mientras el balón cambia de lado.','Etiqueta los bloqueos directos y compara cómo responde tu defensa en distintas posesiones.','Controla la reproducción desde el iPad. Para la jugada en el momento en que tu equipo tiene que decidir.','Pasa del vídeo a la pizarra y muestra dónde debe colocarse cada jugador cuando llega la segunda ayuda.','Graba tu explicación sobre la jugada para que cada jugador pueda repasarla antes del entrenamiento.','Añade el logo del club y exporta el vídeo con las correcciones que quieres que recuerden.'],['Ask who is open. Draw the passing lane, then play the clip to reveal the answer.','Highlight the player leaving the corner. Follow their path as the ball moves across the floor.','Tag pick-and-rolls and compare your coverage across possessions.','Control playback from your iPad. Stop at the moment your team has to make a decision.','Move from film to the board and show where to go when the second defender helps.','Record your explanation over the play so players can revisit it before practice.','Add your club logo and export the clip with the adjustments you want players to remember.'])
- const movie=i=>{stop();popup('<div class="wide50"><p>'+(i===5?L('DrawSports 5.0 en acción','DrawSports 5.0 in action'):i===0?L('Resumen','Overview'):heads[i])+L(' · Vídeo en inglés',' · English')+'</p><video controls autoplay playsinline src="/media/'+clips[i]+'.mp4"></video><div class="path92" id="video92"></div></div>');let b=$('#copy .hero-buttons .btn').cloneNode(true);b.dataset.spot='video';b.onclick=()=>modal.close();$('#video92').append(b)}
+ const movie=i=>{stop();popup('<div class="wide50"><p>'+(i===5?L('DrawSports 5.0 en acción','DrawSports 5.0 in action'):i===0?L('Resumen','Overview'):heads[i])+L(' · Vídeo en inglés',' · English')+'</p><video controls autoplay playsinline src="/media/'+clips[i]+'.mp4?v=7"></video><div class="path92" id="video92"></div></div>');let b=$('#copy .hero-buttons .btn').cloneNode(true);b.dataset.spot='video';b.onclick=()=>modal.close();$('#video92').append(b)}
  const img=i=>'/media/'+(en?'EN':'ES')+'0'+(i+1)+'.jpg'
  $('#movie')?.remove()
  device.insertAdjacentHTML('beforebegin','<button id="movie"><img src="/media/cover.jpg" alt="DrawSports 5.0"><span>▶　'+L('Ver demo','Watch demo')+' · 45 s</span></button>')
@@ -340,7 +340,7 @@ function proposal(){
  let releaseDemo=()=>{}
  function show(i){
   releaseDemo()
-  const [file,duration]=demos[i],src='/media/tools/'+file+'.mp4'
+  const [file,duration]=demos[i],src='/media/tools/'+file+'.mp4?v=7'
   Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
   const seconds=L(String(duration).replace('.',',')+' s',duration+'s')
   $('#module').innerHTML='<div class="module-media"><button style="position:relative"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 · '+L('Ampliar captura','Enlarge screenshot')+' ↗</small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
@@ -354,7 +354,7 @@ function proposal(){
    frame.parentElement.append(b)
    return b
   }
-  const pause=control(24),sound=i===1?null:control(70)
+  const pause=control(24),sound=control(70)
   function update(){
    pause.textContent=clip.ended?'↻':clip.paused?'▶':'Ⅱ'
    pause.title=clip.ended?L('Repetir','Replay'):clip.paused?L('Reproducir','Play'):L('Pausar','Pause')
