@@ -11,13 +11,13 @@
     />
     <link rel="stylesheet" href="/css/drawsports-pro.css" />
     <link rel="icon" type="image/png" href="/imagenes/logo.png" />
-    <title>DrawSports PRO — Compra completada</title>
-    <meta name="description" content="Tu licencia DrawSports PRO está activa. Descarga la app en el iPad y entra con tu email y un código, sin contraseña." />
+    <title>DrawSports · Después de la compra</title>
+    <meta name="description" content="Descarga la app en el iPad y entra con tu email y un código, sin contraseña." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://drawsports.app/pro/gracias/" />
     <link rel="alternate" hreflang="es" href="https://drawsports.app/pro/gracias/" />
     <link rel="alternate" hreflang="en" href="https://drawsports.app/pro/gracias/en/" />
-  </head>
+  <style>[hidden]{display:none!important}.pro-thanks-page .site-header .container-wide,.pro-thanks-page .nav{flex-wrap:wrap;height:auto;gap:12px}.pro-thanks-page .site-header{height:auto}.pro-thanks-page .nav{font-size:14px}</style></head>
   <body class="pro-thanks-page">
     <header class="site-header">
       <div class="container-wide">
@@ -25,39 +25,32 @@
           <img class="brand-logo" src="/imagenes/logo.png" alt="" width="40" height="40" />
           <span>DrawSports</span>
         </a>
-        <nav class="nav">
-          <a href="/pro/planes/">Planes PRO</a>
-          <span class="lang-switch" aria-label="Idioma">
+        <nav class="nav"><a href="/#inicio">Inicio</a>
+          <a href="/#planes">Precios</a>
+          <a href="/#clubes">Clubes</a><a href="/#academy">Academy</a><a href="/#clientes">Área de clientes</a><span class="lang-switch" aria-label="Idioma">
             <a href="/pro/gracias/" class="is-active" hreflang="es" lang="es">ES</a>
             <a href="/pro/gracias/en/" hreflang="en" lang="en">EN</a>
           </span>
-          <a href="https://panel.drawsports.app/es">Acceder</a>
-          <a href="mailto:help@basketouch.com">Soporte</a>
+          
         </nav>
       </div>
     </header>
 
     <main class="pro-thanks-card">
       <div class="pro-thanks-icon" aria-hidden="true">✓</div>
-      <span class="hero-badge">DrawSports PRO</span>
-      <h1>Tu licencia está activa</h1>
+      <span class="hero-badge">DrawSports</span>
+      <h1>Accede a tus licencias</h1>
       <p class="pro-thanks-lead" data-solo-only>
-        Tu licencia ya está activa. Descarga la app en el iPad y entra con el mismo email — te
+        Cuando recibas la confirmación de Paddle, descarga la app en el iPad y entra con el mismo email — te
         enviamos un código, sin contraseña. No necesitas el panel.
         <span class="pro-thanks-email" id="thanks-email">tu@email.com</span>
       </p>
       <p class="pro-thanks-lead" data-seats-gt1 hidden>
-        Tienes <span id="thanks-seats">3</span> licencias. Organiza tu equipo desde el panel: invita
-        entrenadores y reparte las plazas. Luego cada uno entra en la app con su email.
+        Cuando Paddle confirme el pago, entra con el correo que usaste al comprar. En el panel verás cuántas licencias están activas.
         <span class="pro-thanks-email" id="thanks-email-team">tu@email.com</span>
       </p>
 
-      <aside class="pro-thanks-callout">
-        <strong>¿Vienes del trial de la App Store?</strong>
-        La licencia web es aparte de la suscripción de Apple. Cuando acabe el trial (o si ya lo
-        cancelaste), entra en la app con el email de esta compra: en la pantalla de inicio o en el
-        paywall, pulsa <strong>«¿Ya tienes licencia? Iniciar sesión»</strong>.
-      </aside>
+      <aside class="pro-thanks-callout" data-solo-only><strong>¿Ya tienes una suscripción de Apple?</strong> Comprar en la web no cancela tu suscripción de Apple. Revísala en Ajustes del iPad para evitar pagar dos veces.</aside>
 
       <p class="pro-thanks-steps-title">Siguientes pasos</p>
       <ol class="pro-thanks-steps" data-solo-only>
@@ -76,7 +69,7 @@
           <div>
             <strong>Entra con tu email</strong>
             <span>
-              Escribe el email de arriba y pulsa <strong>Enviar código</strong>. Te llegará por
+              Escribe el correo de compra y pulsa <strong>Enviar código</strong>. Te llegará por
               correo (revisa el spam). <strong>No hace falta contraseña.</strong>
             </span>
           </div>
@@ -96,9 +89,9 @@
         <li>
           <span class="pro-thanks-step-num">2</span>
           <div>
-            <strong>Organiza tu equipo</strong>
+            <strong>Gestiona las plazas</strong>
             <span>
-              Invita a los entrenadores y asigna las licencias. Tú eres el administrador del club.
+              Tu cuenta ocupa una plaza por defecto. Si solo administras el equipo, libérala antes de invitar a los entrenadores.
             </span>
           </div>
         </li>
@@ -107,7 +100,7 @@
           <div>
             <strong>Cada entrenador en su iPad</strong>
             <span>
-              Descargan DrawSports en la App Store y entran con su email. Sin contraseña.
+              Cada entrenador acepta la invitación en el panel y entra en DrawSports con ese mismo correo. La invitación reserva una plaza durante siete días.
             </span>
           </div>
         </li>
@@ -127,7 +120,7 @@
           data-seats-gt1
           hidden
           href="https://panel.drawsports.app/es/login"
-          >Ir al panel</a
+          >Configurar mi equipo</a
         >
         <a
           class="plan-btn plan-btn-outline"
@@ -181,17 +174,18 @@
             }
           })();
 
+        if (![1,3,5].includes(seats)) seats=1;
         var isTeam = seats > 1;
         if (isTeam) document.body.classList.add("is-team");
 
+        if (location.hostname==="127.0.0.1" || location.hostname==="localhost") document.querySelector(".hero-badge").textContent = "Vista previa · Sin cobro";
         var emailText = email || "el email de tu compra";
         ["thanks-email", "thanks-email-team"].forEach(function (id) {
           var el = document.getElementById(id);
-          if (el) el.textContent = emailText;
+          if (el) { el.textContent = emailText; el.hidden = !email; }
         });
 
-        var seatsEl = document.getElementById("thanks-seats");
-        if (seatsEl) seatsEl.textContent = String(seats);
+        if (isTeam) document.querySelector("main h1").textContent="Configura tu club";
 
         document.querySelectorAll("[data-solo-only]").forEach(function (el) {
           el.hidden = isTeam;
@@ -200,16 +194,10 @@
           el.hidden = !isTeam;
         });
 
-        if (email) {
-          var panelLinks = document.querySelectorAll('a[href*="panel.drawsports.app"]');
-          panelLinks.forEach(function (a) {
-            try {
-              var u = new URL(a.href);
-              u.searchParams.set("email", email);
-              a.href = u.toString();
-            } catch (_) {}
-          });
-        }
+        document.querySelectorAll('.lang-switch a').forEach(function(a) {
+          a.href = a.pathname + '?seats=' + seats;
+        });
+        if (params.has('email')) history.replaceState(null,'',location.pathname+'?seats='+seats);
       })();
     </script>
     <script src="/js/site-nav.js"></script>

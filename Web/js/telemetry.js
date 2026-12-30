@@ -132,6 +132,29 @@
     } catch (_) {}
   }
 
+  // Additional journey metrics use a separate stream; they never create sales or legacy CTA facts.
+  function journey(action) {
+    if(!consented() || !["drawsports.app","www.drawsports.app"].includes(location.hostname))return;
+    if(!/^(page_(inicio|planes|clubes|academy|clientes)|ipad_(email|qr|copy)|request_(ipad|club|academy)|club_plan_(3|5|6plus)|price_option_[012]|interactive_ipad|feature_[1-7]|reviews_click|app_store_click|checkout_open|pack_click|(play|completed)_(hero|tool_[1-7]|lesson_([1-9]|1[0-2])))$/.test(action))return;
+    const packet={kind:"journey",id:uuid(),session_id:sessionId(),action,lang:document.documentElement.lang==="en"?"en":"es",
+      tags:window.DrawSportsAttribution?.get?.()||{},consent:true};
+    fetch("/api/drawsports",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(packet),keepalive:true,referrerPolicy:"origin"}).catch(()=>{});
+  }
+  window.addEventListener("drawsports:journey",e=>journey(e.detail));
+  function initialView(){
+    if(consented()&&document.body?.dataset.view)
+      window.dispatchEvent(new CustomEvent("drawsports:journey",{detail:"page_"+document.body.dataset.view}));
+  }
+  document.addEventListener("click",e=>{
+    if(!consented())return;
+    const a=e.target.closest("a[href]");
+    if(a?.hostname==="apps.apple.com" && a.pathname.includes("id6756434573")){
+      journey(a.closest("#earlyReview,.reviewTarget,.reviewLink,.storeReviews")||new URL(a.href).searchParams.has("l")?"reviews_click":"app_store_click");
+    }else if(a?.hostname==="cutsports.app" && a.pathname.includes("/pricing"))journey("pack_click");
+    else if(e.target.closest("[data-plan-seats],[data-checkout-addon]"))journey("checkout_open");
+  },true);
+  initialView();
   window.addEventListener("drawsports:pricing", function(){if(started)send("pricing_viewed",{plan_context:"unknown"});});
   function start() {
     if (started || !consented() || !config()) return;
@@ -150,7 +173,7 @@
         var kindNow = pageKind() || "other";
         if (target) {
           var href = target.getAttribute("href") || "";
-          if (href.includes("l=en-GB"))return;
+          if (target.closest("#earlyReview,.reviewTarget,.reviewLink,.storeReviews") || href.includes("l=en-GB")) return;
           if (href.includes("apps.apple.com/") && href.includes("id6756434573")) {
             send("download_clicked", { page_kind: kindNow });
             send("cta_clicked", { cta_name: "download", page_kind: kindNow });
@@ -168,7 +191,7 @@
 
   window.addEventListener("drawsports:consent", function (event) {
     var value = event && event.detail ? event.detail.value : null;
-    if (value === "accepted") start();
+    if (value === "accepted") { initialView(); start(); }
     else {
       erase();
       started = false;

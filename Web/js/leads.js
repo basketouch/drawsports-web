@@ -1,8 +1,8 @@
 function lead(kind){
  const club=kind==='club',academy=kind==='academy',signup=kind==='waitlist'
  const seats=club?['3','5','6+'][Array.from(all('.choice')).findIndex(b=>b.getAttribute('aria-pressed')==='true')]:''
- const title=club?L('Demostración para tu club','Team demonstration'):academy?L('Recibir la clase gratuita','Get the free lesson'):L('Avísame cuando salga DrawSports 5.0','Notify me when DrawSports 5.0 launches')
- const intro=club?$('.choice[aria-pressed=true] h3').textContent:academy?L('Puedes abrirla ahora. El equipo atenderá tu solicitud por email.','Open it now or ask our team to email you a link.'):''
+ const title=kind==='ipad'?L('Recibe el enlace para tu iPad','Get the link for your iPad'):club?L('Demostración para tu club','Team demonstration'):academy?L('Recibir la clase gratuita','Get the free lesson'):L('Avísame cuando salga DrawSports 5.0','Notify me when DrawSports 5.0 launches')
+ const intro=kind==='ipad'?L('Te enviaremos el enlace de DrawSports para que lo abras en tu iPad cuando quieras.','We’ll email you the DrawSports link so you can open it on your iPad later.'):club?$('.choice[aria-pressed=true] h3').textContent:academy?L('Puedes abrirla ahora. El equipo atenderá tu solicitud por email.','Open it now or ask our team to email you a link.'):''
  popup('<h3 id="signup-title">'+title+'</h3><p>'+intro+'</p>'+ (review?'<small>'+L('Vista privada · Usa datos de ejemplo. No se guarda ni envía nada.','Private preview · Use sample data. Nothing is stored or sent.')+'</small>':'')+
  '<form id="basketouch-signup" method="post" action="/api/waitlist">'+
  '<label>'+L('Nombre','First name')+'<input name="name" required autocomplete="given-name" maxlength="60"></label>'+
@@ -11,7 +11,7 @@ function lead(kind){
  '<input name="website" type="text" hidden tabindex="-1" autocomplete="off">'+
  (signup?'<label>'+L('Idioma','Language')+'<select name="lang"><option value="es">Español</option><option value="en" '+(en?'selected':'')+'>English</option></select></label><label class="opt"><input type="checkbox" name="common"> '+L('También quiero recibir por email novedades de Basketouch sobre DrawSports y CutSports.','I also want email updates from Basketouch about DrawSports and CutSports.')+'</label>':'<small>'+L('Solo para atender esta solicitud. No te suscribimos a novedades.','For this request only. No newsletter subscription.')+'</small>')+
  '<small><a target="_blank" rel="noopener" href="https://basketouch.com/privacy-policy">'+L('Privacidad','Privacy')+'</a>'+ (signup?L(' · Puedes darte de baja cuando quieras.',' · Unsubscribe at any time.'):'')+'</small>'+
- '<button type="submit" class="btn btn-primary">'+(signup?L('Avísame','Notify me'):club?L('Solicitar demo','Request demo'):L('Solicitar clase','Request lesson'))+'</button><span role="status" aria-live="polite"></span></form>')
+ '<button type="submit" class="btn btn-primary">'+(kind==='ipad'?L('Envíame el enlace','Email me the link'):signup?L('Avísame','Notify me'):club?L('Solicitar demo','Request demo'):L('Solicitar clase','Request lesson'))+'</button><span role="status" aria-live="polite"></span></form>')
  const form=$('#basketouch-signup')
  if(signup)form.elements.lang.onchange=()=>{
    const saved=new FormData(form)
@@ -66,7 +66,9 @@ function bindLead(form,kind,seats,en){
     }
     if(kind==='club'&&!form.elements.club.value.trim()){form.elements.club.focus();return}
     if(review){
+      countLocal('request_'+kind)
       status.textContent=en?'Preview complete. No details sent.':'Prueba completada. No se enviaron datos.'
+      if(kind==='ipad'&&review)status.innerHTML+=' <a target="_blank" rel="noopener" href="/ipad-'+(en?'en':'es')+'.html">'+(en?'Preview email':'Ver correo de ejemplo')+' ↗</a>'
       if(kind==='academy')status.innerHTML+=window.lessonButton(en?'Start lesson':'Abrir clase','class0')
       return
     }
@@ -81,10 +83,21 @@ function bindLead(form,kind,seats,en){
       for (const k of ["utm_source","utm_medium","utm_campaign","utm_content"]) {
         body[k] = params.get(k) || stored[k] || undefined;
       }
-      const response = await fetch("/api/waitlist", { method:"POST", headers:{"Content-Type":"application/json"},
-        body: JSON.stringify(body) });
+      const ipad=kind==='ipad'
+      const consent=window.DrawSportsConsent?.accepted()===true
+      const packet=ipad?{kind,name,email:body.email,website:body.website,lang:body.language,id:body.requestId,
+        requested:true,consent,tags:consent?stored:{}}:body
+      const response = await fetch(ipad?"/api/drawsports":"/api/waitlist", { method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify(packet) });
       if (!response.ok || (await response.json()).ok !== true) throw Error();
       if(kind!=="waitlist"){
+        countLocal('request_'+kind)
+        if(ipad){
+          form.reset()
+          requestId=null
+          status.textContent=en?'Request received. Check your inbox on your iPad. You can also copy the link below.':'Solicitud recibida. Revisa el correo en tu iPad. También puedes copiar el enlace aquí abajo.'
+          return
+        }
         form.reset()
         status.textContent=en?'Request received. Our team will follow up.':'Solicitud recibida. El equipo se pondrá en contacto contigo.'
         if(kind==="academy")status.innerHTML+=window.lessonButton(en?'Start lesson':'Abrir clase','class0')

@@ -8,13 +8,14 @@
 
   nav.id = nav.id || "site-nav";
 
+  var english = document.documentElement.lang === "en";
   var toggle = document.createElement("button");
   toggle.type = "button";
   toggle.className = "nav-toggle";
   toggle.setAttribute("data-nav-toggle", "");
   toggle.setAttribute("aria-expanded", "false");
   toggle.setAttribute("aria-controls", nav.id);
-  toggle.setAttribute("aria-label", "Abrir menú");
+  toggle.setAttribute("aria-label", (english ? "Open menu" : "Abrir menú"));
   toggle.innerHTML =
     '<svg class="nav-toggle-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
@@ -25,7 +26,7 @@
   function setOpen(open) {
     header.classList.toggle("is-nav-open", open);
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute("aria-label", open ? (english ? "Close menu" : "Cerrar menú") : (english ? "Open menu" : "Abrir menú"));
     document.body.classList.toggle("nav-menu-open", open);
   }
 

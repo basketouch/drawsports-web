@@ -1,7 +1,7 @@
 /**
  * Checkout de DrawSports con Paddle.
  *
- * Planes 1/3/5 licencias y add-on para quien ya tiene CutSports Pro activo.
+ * Planes de club de 3 o 5 licencias y add-on para quien ya tiene CutSports Pro activo.
  */
 (function () {
   var config = window.DRAWSPORTS_CONFIG || {};
@@ -98,6 +98,7 @@
           }
         };
         s.onerror = function () {
+          paddleInitPromise = null;
           reject(new Error("paddle_load_failed"));
         };
         document.head.appendChild(s);
@@ -109,7 +110,7 @@
   function urlGracias(plazas, email) {
     var base = esEN ? "/pro/gracias/en/" : "/pro/gracias/";
     var qs = "?seats=" + encodeURIComponent(String(plazas || 1));
-    if (emailValido(email)) qs += "&email=" + encodeURIComponent(email);
+
     return base + qs;
   }
 
@@ -124,6 +125,7 @@
   var leadEl = null;
 
   function precioDe(plazas) {
+    if (plazas !== 3 && plazas !== 5) return "";
     return (config.prices || {})[String(plazas)] || "";
   }
 
@@ -323,13 +325,13 @@
       addonBtn.disabled = estado !== "eligible" || !listoAddon;
       addonBtn.removeAttribute("data-action");
       if (estado === "has_drawsports") {
+        addonBtn.disabled = false;
         addonBtn.textContent = t.openPanel;
         addonBtn.setAttribute("data-action", "panel");
         addonBtn.onclick = function () {
           window.location.href =
-            (config.panelUrl || "https://panel.drawsports.app/") +
-            (esEN ? "en/login" : "es/login") +
-            (emailValido(email) ? "?email=" + encodeURIComponent(email) : "");
+            (config.panelUrl || "https://panel.drawsports.app/").replace(/\/?$/, "/") +
+            (esEN ? "en/login" : "es/login");
         };
       } else {
         addonBtn.onclick = null;

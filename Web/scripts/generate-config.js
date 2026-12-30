@@ -8,7 +8,6 @@
  * Variables:
  *   PADDLE_CLIENT_TOKEN        — client-side token live (Paddle → Authentication)
  *   PADDLE_ENVIRONMENT         — production | sandbox (default: production)
- *   PADDLE_PRICE_DRAWSPORTS_1     — precio de 1 licencia (89,99 €)
  *   PADDLE_PRICE_DRAWSPORTS_3     — precio de 3 licencias
  *   PADDLE_PRICE_DRAWSPORTS_5     — precio de 5 licencias
  *   PADDLE_PRICE_DRAWSPORTS_ADDON — add-on iPad para clientes CutSports Pro (51 €)
@@ -27,7 +26,6 @@ const limpio = (v) => (v || "").trim();
 const token = limpio(process.env.PADDLE_CLIENT_TOKEN);
 const entorno = limpio(process.env.PADDLE_ENVIRONMENT) || "production";
 const precios = {
-  1: limpio(process.env.PADDLE_PRICE_DRAWSPORTS_1),
   3: limpio(process.env.PADDLE_PRICE_DRAWSPORTS_3),
   5: limpio(process.env.PADDLE_PRICE_DRAWSPORTS_5),
 };

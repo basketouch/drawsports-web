@@ -61,14 +61,16 @@ if(a==='notify'){
 }else if(a==='demo'||a.startsWith('step')){stop();enabled.fill(true);seek.value=a==='demo'?0:[18,78,105][+a.slice(-1)];frame();zoom();if(a==='demo')run()}
 else if(a==='sports')popup('<h3>'+L('Deportes','Sports')+'</h3>'+all('#sports button').map((b,i)=>btn(b.textContent,'s'+i,true)).join(''))
 else if(/^s\d/.test(a)){let u=new URL(location.href);u.searchParams.set('sport',a[1]);u.hash='deportes';location.href=u.href}
-else if(a==='lesson')popup('<h3>'+L('Lee la ayuda','Read the help')+'</h3><p>'+L('Observa al defensor de la zona. Si sale al balón demasiado pronto, el pívot tiene libre la continuación. Vuelve a la imagen y señala el espacio que hay que proteger.','Watch the paint defender. If he steps up too early, the roller has a clear path. Go back and identify the space to protect.')+'</p>'+btn(L('Ver la ayuda','See the help'),'step2'))
+else if(a==='lesson')lesson95(0)
 else if(a==='plan0')window.open('https://apps.apple.com/'+(en?'':'es/')+'app/drawsports/id6756434573','_blank','noopener')
 else if(a==='plan1'||a==='plan2')popup('<h3>'+L('Planes disponibles hoy','Current plans')+'</h3><p>'+(a==='plan1'?L('Elige 3 o 5 licencias para el cuerpo técnico. Si necesitas más, escribe a help@basketouch.com.','Choose 3 or 5 staff licenses. For larger teams contact help@basketouch.com.'):L('Si ya usas CutSports Pro, elige la ampliación con tu mismo correo. Si empiezas ahora, consulta el pack Mac + iPad.','Existing CutSports Pro users can add DrawSports with the same email. New users can choose the Mac + iPad bundle.'))+'</p><a class="btn" target="_blank" rel="noopener" href="https://drawsports.app/pro/planes/'+(en?'en/#plans':'#planes')+'">'+L('Ver precios actuales','View current pricing')+' ↗</a>')
 else moreActions(a)
 }
 document.addEventListener('click',e=>{let a=e.target.closest('[data-act]')?.dataset.act;if(a&&a!=='submit')act(a)})
 const media={"app-store-badge-en.svg": "/imagenes/interactive/a26fc5b38380272c.svg", "app-store-badge-es.svg": "/imagenes/interactive/a26fc5b38380272c.svg", "origen1.jpg": "/imagenes/interactive/b047cc5181b5b03e.jpeg", "imagen1.png": "/imagenes/interactive/3b4cf426e4c284ce.png", "imagen3.png": "/imagenes/interactive/2663772bf3c5b6a9.png", "imagen2.png": "/imagenes/interactive/1c40ae54f54f1b63.png", "jorge-scariolo.jpg": "/imagenes/interactive/6728194a721fae80.jpeg", "jjoo-tokyo-paris.png": "/imagenes/interactive/3e402062f61a7c01.png", "campeon-del-mundo-2019.png": "/imagenes/interactive/595550fb23c040f3.png", "jorge-lorenzo.jpg": "/imagenes/interactive/4dc9d741a3f88792.jpeg", "origen2.jpg": "/imagenes/interactive/fbd1374d0ca335b3.jpeg"};
-const assets=[null,media["imagen1.png"],media["imagen2.png"],media["imagen3.png"]];
+const projectionFrame=i=>'/media/academy/guide-'+i+'.jpg'
+const shot5=id=>'/media/academy/step-'+id+'.jpg'
+const assets=[null,shot5(3),shot5(2),shot5('board')];
 const base=[{"badge": "<a\n              href=\"https://apps.apple.com/es/app/drawsports/id6756434573\"\n              class=\"app-store-badge\"\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n            >\n              <img src=\"imagenes/app-store-badge-es.svg\" alt=\"Descargar en App Store\" height=\"40\" />\n            </a>", "founder": "<section class=\"founder\" aria-labelledby=\"founder-heading\">\n        <div class=\"founder-inner container-wide\">\n          <div class=\"founder-media\">\n            <div class=\"founder-carousel\" data-founder-carousel>\n              <div class=\"founder-frame\">\n                <figure\n                  class=\"founder-slide is-active\"\n                  data-founder-slide\n                  data-caption=\"Con Sergio Scariolo · Eurobasket 2022 🥇\"\n                >\n                  <picture>\n                    \n                    <img\n                      src=\"imagenes/founder/jorge-scariolo.jpg\"\n                      alt=\"Jorge Lorenzo con Sergio Scariolo — Eurobasket 2022\"\n                      width=\"600\"\n                      height=\"601\"\n                    />\n                  </picture>\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"Campeón Eurobasket 2022 🥇\"\n                  hidden\n                >\n                  <picture>\n                    \n                    <img\n                      src=\"imagenes/founder/jorge-lorenzo.jpg\"\n                      alt=\"Jorge Lorenzo con la copa del Eurobasket 2022\"\n                      width=\"600\"\n                      height=\"714\"\n                    />\n                  </picture>\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"Campeón del Mundo 2019 🥇\"\n                  hidden\n                >\n                  <img\n                    src=\"imagenes/founder/campeon-del-mundo-2019.png\"\n                    alt=\"Jorge Lorenzo con el trofeo del Mundial 2019\"\n                    width=\"784\"\n                    height=\"786\"\n                  />\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"Participación en JJOO de Tokyo 2021 y París 2024\"\n                  hidden\n                >\n                  <img\n                    src=\"imagenes/founder/jjoo-tokyo-paris.png\"\n                    alt=\"Jorge Lorenzo en los aros olímpicos\"\n                    width=\"784\"\n                    height=\"786\"\n                  />\n                </figure>\n              </div>\n              <p class=\"founder-name\">Jorge Lorenzo</p>\n              <p class=\"founder-caption\" data-founder-caption>\n                Con Sergio Scariolo · Eurobasket 2022 🥇\n              </p>\n              <div class=\"founder-dots\" data-founder-dots role=\"tablist\" aria-label=\"Fotos\">\n                <button type=\"button\" class=\"is-active\" aria-label=\"Foto 1\"></button>\n                <button type=\"button\" aria-label=\"Foto 2\"></button>\n                <button type=\"button\" aria-label=\"Foto 3\"></button>\n                <button type=\"button\" aria-label=\"Foto 4\"></button>\n              </div>\n            </div>\n          </div>\n\n          <div class=\"founder-copy\">\n            <p class=\"founder-eyebrow\">El entrenador detrás de DrawSports</p>\n            <h2 id=\"founder-heading\">Hola, soy Jorge Lorenzo.</h2>\n            <p class=\"founder-bio\">\n              He estado en muchas pistas. Algunas eran de baloncesto, otras de esas que no se ven.\n              Desde los 16 años soy entrenador. He trabajado con todas las categorías —desde alevines\n              hasta la élite mundial— y el baloncesto me ha llevado a lugares que nunca imaginé.\n            </p>\n            <p class=\"founder-bio founder-bio-secondary\">\n              Construí DrawSports porque necesitaba una pizarra táctica en el iPad a la altura del\n              trabajo en pista. Si tú también lo has sentido, esto es para ti.\n            </p>\n            <div class=\"founder-timeline\" aria-label=\"Trayectoria\">\n              <article class=\"founder-badge is-gold\">\n                <span aria-hidden=\"true\">🥇</span>\n                <strong>2019</strong>\n                <span>Mundial</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2021</strong>\n                <span>JJOO Tokio</span>\n              </article>\n              <article class=\"founder-badge is-gold\">\n                <span aria-hidden=\"true\">🥇</span>\n                <strong>2022</strong>\n                <span>Eurobasket</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2023</strong>\n                <span>Mundial</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2024</strong>\n                <span>JJOO París</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2025</strong>\n                <span>Eurobasket</span>\n              </article>\n            </div>\n            <div class=\"community-link founder-community\">\n              <a\n                href=\"https://www.skool.com/jorge-lorenzo-coach/about\"\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                <span>💡</span> Únete a mi comunidad de entrenadores y llevemos tu análisis al\n                siguiente nivel\n              </a>\n            </div>\n          </div>\n        </div>\n      </section>", "origin": "<section class=\"origen-section\">\n        <h2 class=\"origen-title\">Nacida de la máxima exigencia.</h2>\n        <div class=\"origen-gallery\">\n          <img\n            src=\"imagenes/origen1.jpg\"\n            alt=\"Jorge Lorenzo en el banquillo - Selección Española\"\n            class=\"origen-photo\"\n          />\n          <img\n            src=\"imagenes/origen2.jpg\"\n            alt=\"Jorge Lorenzo en competición de élite\"\n            class=\"origen-photo\"\n          />\n        </div>\n      </section>", "video": "<div class=\"video-container\">\n          <iframe\n            src=\"https://player.mediadelivery.net/embed/768108/7b2cc016-3c38-459c-a8ea-4a455ce6f819?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=true&amp;responsive=true\"\n            loading=\"lazy\"\n            allow=\"accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen\"\n            allowfullscreen\n            referrerpolicy=\"strict-origin-when-cross-origin\"\n            title=\"DrawSports - Presentación\"\n          ></iframe>\n        </div>", "footer": "\n      <div class=\"container\">\n        <p>&copy; 2026 DrawSports · Basketouch Solutions Spain SL</p>\n        <div class=\"legal-links\">\n          <a href=\"https://basketouch.com/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >Privacidad</a\n          >\n          <a href=\"https://drawsports.app/legal/cookies/\">Cookies</a>\n          <a href=\"#\" data-cookie-settings>Preferencias de cookies</a>\n          <a href=\"mailto:help@basketouch.com\">Soporte</a>\n          <a href=\"https://jorgelorenzo.coach/whatsapp\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >Novedades por WhatsApp</a\n          >\n          <a href=\"https://bio.jorgelorenzo.coach/\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >Sobre mí</a\n          >\n        </div>\n      </div>\n    "}, {"badge": "<a\n              href=\"https://apps.apple.com/app/drawsports/id6756434573\"\n              class=\"app-store-badge\"\n              target=\"_blank\"\n              rel=\"noopener noreferrer\"\n            >\n              <img src=\"imagenes/app-store-badge-en.svg\" alt=\"Download on App Store\" height=\"40\" />\n            </a>", "founder": "<section class=\"founder\" aria-labelledby=\"founder-heading\">\n        <div class=\"founder-inner container-wide\">\n          <div class=\"founder-media\">\n            <div class=\"founder-carousel\" data-founder-carousel>\n              <div class=\"founder-frame\">\n                <figure\n                  class=\"founder-slide is-active\"\n                  data-founder-slide\n                  data-caption=\"With Sergio Scariolo · Eurobasket 2022 champions 🥇\"\n                >\n                  <picture>\n                    \n                    <img\n                      src=\"imagenes/founder/jorge-scariolo.jpg\"\n                      alt=\"Jorge Lorenzo with Sergio Scariolo — Eurobasket 2022\"\n                      width=\"600\"\n                      height=\"601\"\n                    />\n                  </picture>\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"Eurobasket 2022 Champion 🥇\"\n                  hidden\n                >\n                  <picture>\n                    \n                    <img\n                      src=\"imagenes/founder/jorge-lorenzo.jpg\"\n                      alt=\"Jorge Lorenzo with the Eurobasket 2022 trophy\"\n                      width=\"600\"\n                      height=\"714\"\n                    />\n                  </picture>\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"2019 World Champion 🥇\"\n                  hidden\n                >\n                  <img\n                    src=\"imagenes/founder/campeon-del-mundo-2019.png\"\n                    alt=\"Jorge Lorenzo with the 2019 World Cup trophy\"\n                    width=\"784\"\n                    height=\"786\"\n                  />\n                </figure>\n                <figure\n                  class=\"founder-slide\"\n                  data-founder-slide\n                  data-caption=\"Competed at the Tokyo 2021 and Paris 2024 Olympics\"\n                  hidden\n                >\n                  <img\n                    src=\"imagenes/founder/jjoo-tokyo-paris.png\"\n                    alt=\"Jorge Lorenzo at the Olympic rings\"\n                    width=\"784\"\n                    height=\"786\"\n                  />\n                </figure>\n              </div>\n              <p class=\"founder-name\">Jorge Lorenzo</p>\n              <p class=\"founder-caption\" data-founder-caption>\n                With Sergio Scariolo · Eurobasket 2022 champions 🥇\n              </p>\n              <div class=\"founder-dots\" data-founder-dots role=\"tablist\" aria-label=\"Photos\">\n                <button type=\"button\" class=\"is-active\" aria-label=\"Photo 1\"></button>\n                <button type=\"button\" aria-label=\"Photo 2\"></button>\n                <button type=\"button\" aria-label=\"Photo 3\"></button>\n                <button type=\"button\" aria-label=\"Photo 4\"></button>\n              </div>\n            </div>\n          </div>\n\n          <div class=\"founder-copy\">\n            <p class=\"founder-eyebrow\">The coach behind DrawSports</p>\n            <h2 id=\"founder-heading\">Hi, I'm Jorge Lorenzo.</h2>\n            <p class=\"founder-bio\">\n              I've been on a lot of courts. Some were basketball courts, others were the kind you\n              can't see. I've been coaching since I was 16. I've worked at every level — from youth\n              teams to the world elite — and basketball has taken me places I never imagined.\n            </p>\n            <p class=\"founder-bio founder-bio-secondary\">\n              I built DrawSports because I needed a tactical whiteboard on iPad that matches the\n              work on the court. If you've felt that too, this is for you.\n            </p>\n            <div class=\"founder-timeline\" aria-label=\"Career highlights\">\n              <article class=\"founder-badge is-gold\">\n                <span aria-hidden=\"true\">🥇</span>\n                <strong>2019</strong>\n                <span>World Cup</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2021</strong>\n                <span>Tokyo Olympics</span>\n              </article>\n              <article class=\"founder-badge is-gold\">\n                <span aria-hidden=\"true\">🥇</span>\n                <strong>2022</strong>\n                <span>Eurobasket</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2023</strong>\n                <span>World Cup</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2024</strong>\n                <span>Paris Olympics</span>\n              </article>\n              <article class=\"founder-badge\">\n                <span aria-hidden=\"true\">🏀</span>\n                <strong>2025</strong>\n                <span>Eurobasket</span>\n              </article>\n            </div>\n            <div class=\"community-link founder-community\">\n              <a\n                href=\"https://www.skool.com/jorge-lorenzo-coach/about\"\n                target=\"_blank\"\n                rel=\"noopener noreferrer\"\n              >\n                <span>💡</span> Join my coaches community and let's take your analysis to the next\n                level\n              </a>\n            </div>\n          </div>\n        </div>\n      </section>", "origin": "<section class=\"origen-section\">\n        <h2 class=\"origen-title\">Built for the highest level of competition.</h2>\n        <div class=\"origen-gallery\">\n          <img\n            src=\"imagenes/origen1.jpg\"\n            alt=\"Jorge Lorenzo on the bench - Spanish National Team\"\n            class=\"origen-photo\"\n          />\n          <img\n            src=\"imagenes/origen2.jpg\"\n            alt=\"Jorge Lorenzo in elite competition\"\n            class=\"origen-photo\"\n          />\n        </div>\n      </section>", "video": "<div class=\"video-container\">\n          <iframe\n            src=\"https://player.mediadelivery.net/embed/768108/7b2cc016-3c38-459c-a8ea-4a455ce6f819?autoplay=false&amp;loop=false&amp;muted=false&amp;preload=true&amp;responsive=true\"\n            loading=\"lazy\"\n            allow=\"accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen\"\n            allowfullscreen\n            referrerpolicy=\"strict-origin-when-cross-origin\"\n            title=\"DrawSports - Presentation\"\n          ></iframe>\n        </div>", "footer": "\n      <div class=\"container\">\n        <p>&copy; 2026 DrawSports · Basketouch Solutions Spain SL</p>\n        <div class=\"legal-links\">\n          <a href=\"https://basketouch.com/privacy-policy\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >Privacy Policy</a\n          >\n          <a href=\"https://drawsports.app/en/legal/cookies/\">Cookies</a>\n          <a href=\"#\" data-cookie-settings>Cookie preferences</a>\n          <a href=\"mailto:help@basketouch.com\">Support</a>\n          <a href=\"https://jorgelorenzo.coach/whatsapp\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >News on WhatsApp</a\n          >\n          <a href=\"https://bio.jorgelorenzo.coach/\" target=\"_blank\" rel=\"noopener noreferrer\"\n            >About me</a\n          >\n        </div>\n      </div>\n    "}];
 for(let variant of base)for(let key in variant)variant[key]=variant[key].replace(/src="imagenes\/(?:founder\/)?([^"]+)"/g,(m,f)=>'src="'+media[f]+'"')
 let galleryTab=0,slide=0,stats=false,externalVideo=false
@@ -100,6 +102,7 @@ function gallery(i){
 }
 const available=true
 function countLocal(key){
+ window.dispatchEvent(new CustomEvent('drawsports:journey',{detail:key}))
  if(key==='page_planes')window.dispatchEvent(new Event('drawsports:pricing'))
 }
 function finalReview(){
@@ -115,34 +118,34 @@ function finalReview(){
  $('link[hreflang=es]').href=origin
  $('meta[property="og:description"]').content=desc
  $('.lang-switch').setAttribute('aria-label',L('Idioma','Language'))
- all('.lang-switch a').forEach(a=>{let u=new URL(location.href);u.pathname=a.lang==='en'?'/en/':'/';u.searchParams.delete('lang');u.searchParams.delete('vista');a.href=u.href;a.setAttribute('aria-label',a.lang==='es'?'Español':'English');if(a.lang===document.documentElement.lang)a.setAttribute('aria-current','page')})
+ all('.lang-switch a').forEach(a=>{let u=new URL(location.href);u.pathname=a.lang==='en'?'/en/':'/';u.searchParams.delete('lang');u.searchParams.delete('vista');u.searchParams.delete('email');a.href=u.href;a.setAttribute('aria-label',a.lang==='es'?'Español':'English');if(a.lang===document.documentElement.lang)a.setAttribute('aria-current','page')})
  $('#copy .subtitle').textContent=L('Prepara una sesión de vídeo en tu iPad. Sigue al jugador, dibuja la corrección y enseña a tu equipo qué hacer en la próxima jugada.','Build a film session on your iPad. Track the player, draw the adjustment and show your team what to do on the next play.')
  $('#movie').setAttribute('aria-label',L('Ver la demostración completa de 45 segundos en español','Watch the full 45-second demo in English'))
- $('#copy .terms50').innerHTML=(available?'':'<strong>'+L('7 días gratis al lanzamiento. ','7 days free at launch. ')+'</strong>')+L('Plan individual para usuarios elegibles. Después, 99,99 €/año en España, IVA incluido. Renovación automática salvo cancelación. ','Eligible annual subscribers only. Then the annual price in your App Store. Renews automatically unless cancelled. ')+'<a href="#planes">'+L('Ver planes','See plans')+'</a>'
+ $('#copy .terms50').innerHTML=(available?'':'<strong>'+L('7 días gratis al lanzamiento. ','7 days free at launch. ')+'</strong>')+L('Después, 99,99 €/año en España · ','')+'<a href="#planes">'+L('Ver planes','View pricing')+'</a>'
  $('#novedades .section-intro p').textContent=L('Del primer clip al vídeo que recibe tu equipo, sin cambiar de aplicación. Elige una herramienta para verla en acción.','Go from raw footage to a clip your team can use, all in one app. Choose a tool to see it in action.')
  const first=document.createElement('section')
  first.className='founder-copy wrap';first.id='firstF'
  const steps=L([['Elige una jugada','Importa tu partido o empieza con un ejemplo de la app. Recorta la posesión que quieres enseñar.','Ver videoanálisis',2],['Señala la decisión','Pausa justo antes del pase. Marca al defensor que sale a la ayuda y dibuja el espacio que deja libre.','Ver seguimiento',1],['Llévala al entrenamiento','Proyecta el clip al equipo o graba tu explicación y envíasela al jugador.','Ver exportación',6]],[['Choose a play','Import your game or start with an in-app example. Clip the possession you want to teach.','See video analysis',2],['Highlight the decision','Pause just before the pass. Track the help defender and mark the space they leave open.','See player tracking',1],['Take it to practice','Show the clip to the team or record your feedback and send it to the player.','See video export',6]])
- first.innerHTML='<span class="eyebrow">'+L('Para empezar','Getting started')+'</span><h2>'+L('Tu primer análisis en tres pasos','Your first breakdown in three steps')+'</h2><div class="stepsF">'+steps.map(([h,p,b],i)=>'<article><h3>0'+(i+1)+' · '+h+'</h3><p>'+p+'</p><button>'+b+' ↗</button></article>').join('')+'</div><div class="academyF"><p><b>DrawSports Academy · '+L('Clase gratuita','Free lesson')+'</b><br>'+L('¿Quién cubre la esquina cuando llega la ayuda? Resuelve una jugada paso a paso, sin registrarte.','Who covers the corner when help arrives? Work through a play step by step, no sign-up required.')+'</p>'+btn(L('Empezar la clase','Start the lesson'),'class0',true)+'</div>'
+ first.innerHTML='<span class="eyebrow">'+L('Para empezar','Getting started')+'</span><h2>'+L('Tu primer análisis en tres pasos','Your first breakdown in three steps')+'</h2><div class="stepsF">'+steps.map(([h,p,b],i)=>'<article><h3>0'+(i+1)+' · '+h+'</h3><p>'+p+'</p><button>'+b+' ↗</button></article>').join('')+'</div><div class="academyF"><p><b>DrawSports Academy · '+L('Clase gratuita','Free lesson')+'</b><br>'+L('¿Quién frena la penetración? Lee el bloqueo directo en cinco pasos, sin registrarte.','Who can stop the drive? Read a pick and roll in five steps. No sign-up required.')+'</p>'+btn(L('Empezar la clase','Start the lesson'),'class0',true)+'</div>'
  $('#novedades').after(first)
  first.querySelectorAll('article button').forEach((b,i)=>b.onclick=()=>{countLocal('first_step_'+(i+1));all('#novedades .tabs button')[steps[i][3]].click();$('#module').scrollIntoView({block:'center'});$('#module .module-copy button').focus({preventScroll:true})})
  $('#jorge h2').textContent=L('De la élite a tu pista.','From elite competition to your court.')
  $('#jorge .founder-bio').textContent=L('Entreno desde los 16 años. He trabajado con equipos de formación y en la élite internacional.','I’ve coached since I was 16, from youth teams to international competition.')
  $('#jorge .founder-bio-secondary').textContent=L('Creé DrawSports porque necesitaba una pizarra táctica en el iPad a la altura del trabajo en pista. Hoy puedes pasar del vídeo a la pizarra y volver a la jugada en la misma app.','I built DrawSports because I needed an iPad whiteboard that could keep up with practice. Today you can move from film to the board and back to the play in the same app.')
- const included=L(['Videoanálisis','Seguimiento','Edición y dibujo','Pizarra táctica','Proyección','Grabación de voz','Exportación'],['Video analysis','Player tracking','Drawing and editing','Whiteboard','Projection','Voice recording','Export'])
+ const included=L(['Encuentra las posesiones que quieres corregir.','Sigue al jugador que inicia la ayuda.','Congela la acción y señala el espacio libre.','Dibuja otra solución en la pizarra.','Proyecta los clips en el vestuario.','Graba tu explicación sobre la jugada.','Envía el vídeo a tus jugadores.'],['Find the possessions you want to review.','Track the help defender.','Freeze the play and mark the open space.','Draw an adjustment on the whiteboard.','Present clips to the team.','Record your feedback over the play.','Share the video with your players.'])
  $('#planes .includes').outerHTML='<ul class="benefitsF">'+included.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
  const clubCard=$('#planes [data-act="plan1"]').closest('article')
- clubCard.querySelector('h3').insertAdjacentHTML('afterend','<div class="rate"><b>'+L('Desde 285 € al año','From €285 a year')+'</b><span>'+L('3 o 5 licencias · Gestión centralizada','3 or 5 licences · Centralized management')+'</span></div>')
+ clubCard.querySelector('h3').insertAdjacentHTML('afterend','<div class="rate"><b>'+L('Desde 285 € al año','From €285 a year')+'</b><span>'+L('3 o 5 licencias · Gestión centralizada','3 or 5 licenses · Centralized management')+'</span></div>')
  clubCard.querySelector('p').textContent=L('Prepara sesiones con el cuerpo técnico y coordina las correcciones entre categorías. El administrador gestiona los accesos desde el panel.','Prepare sessions with your staff and coordinate feedback across age groups. Your administrator manages access from one dashboard.')
  const faq=all('#faq details')
  faq[4].querySelector('p').textContent=L('Puedes importar, analizar, dibujar y exportar desde el iPad. El pack con CutSports es opcional para quienes también trabajan en Mac.','You can import, analyze, draw and export on iPad. The CutSports bundle is optional for coaches who also work on Mac.')
  faq[0].querySelector('p').textContent=L('Sí. Abre un ejemplo en DrawSports 5.0 para practicar. También puedes hacer la clase gratuita de esta página sin dejar tu correo.','Yes. Open an example in DrawSports 5.0 to practice, or try the free lesson on this page without entering an email.')
  faq[0].insertAdjacentHTML('beforeend',btn(L('Probar la clase','Try the lesson'),'class0',true))
- faq[3].querySelector('p').textContent=L('La App Store te indica si puedes probar el plan individual gratis durante 7 días. Después se cobran 99,99 € al año en España, IVA incluido. El plan se renueva automáticamente salvo cancelación. La prueba individual no se aplica a los planes para clubes.','The App Store shows whether you qualify for the individual 7-day trial and the local annual price that follows. The subscription renews automatically unless cancelled. The individual trial does not apply to club plans.')
- $('#clubes h2').textContent=L('Una misma forma de enseñar la jugada en todo el club.','One approach to teaching the game across your club.')
+ faq[3].querySelector('p').textContent=L('La App Store te indica si puedes probar el plan individual gratis durante 7 días. Después se cobran 99,99 € al año en España, IVA incluido. El plan se renueva automáticamente salvo cancelación. La prueba individual no se aplica a los planes para clubes.','The App Store shows whether you qualify for the individual 7-day trial and the local annual price that follows. The subscription renews automatically unless canceled. The individual trial does not apply to club plans.')
+ $('#clubes h2').textContent=L('Una metodología común para todo tu club.','Give every coach in your club the same tools.')
  $('#clubes .subtitle').textContent=L('Elige el tamaño de tu cuerpo técnico. Cada entrenador prepara su sesión en el iPad y el administrador gestiona las invitaciones y los accesos.','Choose your staff size. Each coach prepares sessions on iPad while the administrator manages invitations and access.')
  const prices=L(['285 €/año','450 €/año','A medida'],['€285/year','€450/year','Custom quote'])
- const detail=L(['95 € por licencia al año. Ideal para un entrenador y dos ayudantes.','90 € por licencia al año. Para repartir el análisis entre cinco entrenadores.','Cuéntanos cuántos entrenadores necesitan acceso y cómo se organizan los equipos.'],['€95 per licence per year. For a head coach and two assistants.','€90 per licence per year. Share analysis duties across five coaches.','Tell us how many coaches need access and how your teams work together.'])
+ const detail=L(['95 € por licencia al año. Ideal para un entrenador y dos ayudantes.','90 € por licencia al año. Para repartir el análisis entre cinco entrenadores.','Cuéntanos cuántos entrenadores necesitan acceso y cómo se organizan los equipos.'],['€95 per license per year. For a head coach and two assistants.','€90 per license per year. Share analysis duties across five coaches.','Tell us how many coaches need access and how your teams work together.'])
  const opts=all('#clubes .choice')
  const set=i=>{$('#clubDetail').textContent=detail[i];$('#clubes [data-act=requestClub]').textContent=(i===2?L('Solicitar propuesta','Request a quote'):L('Solicitar demo','Request demo'))+' · '+opts[i].querySelector('h3').textContent}
  opts.forEach((b,i)=>{b.querySelector('h3').insertAdjacentHTML('afterend','<b>'+prices[i]+'</b>');b.addEventListener('click',()=>{set(i);countLocal('club_plan_'+['3','5','6plus'][i])})})
@@ -150,7 +153,7 @@ function finalReview(){
  $('#clubes .grid').insertAdjacentHTML('afterend','<p class="taxF">'+L('Suscripción anual. Precios con IVA incluido en España.','Annual subscription. Prices include VAT in Spain. Check local taxes at checkout.')+'</p>')
  $('#clubes .wrap').insertAdjacentHTML('beforeend','<section class="exampleF"><span class="eyebrow">'+L('Ejemplo de uso','Sample workflow')+'</span><h2>'+L('Una semana de trabajo con el bloqueo directo','A week of coaching pick-and-roll defense')+'</h2><div class="stepsF">'+L([['Lunes · Dirección','Elegid una norma para defender el bloqueo y qué debe observar cada entrenador.'],['Miércoles · Entrenadores','Seleccionad dos posesiones por equipo y señalad cuándo debe llegar la ayuda.'],['Viernes · Pista','Proyectad los clips, pedid a los jugadores que expliquen la rotación y practicadla.']],[['Monday · Director','Agree on a coverage and what each coach should look for.'],['Wednesday · Coaches','Select two possessions per team and mark when help should arrive.'],['Friday · Practice','Show the clips, ask players to explain the rotation and rehearse it on court.']]).map(([a,b])=>'<article><h3>'+a+'</h3><p>'+b+'</p></article>').join('')+'</div><button class="btn btn-secondary">'+L('Ver demo de la app · 45 s','Watch the app demo · 45s')+'</button></section>')
  $('#clubes .exampleF button').onclick=()=>{countLocal('club_demo_video');$('#movie').click();$('#video92').innerHTML=btn(L('Pedir demo para el club','Request a club demo'),'requestClub')}
- $('#academy h2').textContent=L('¿Quién cubre la esquina?','Who covers the corner?')
+ $('#academy h2').textContent=L('¿Quién frena la penetración?','Who can stop the drive?')
  $('#academy .two p').textContent=L('Una clase gratuita en cinco pasos. Puedes abrirla aquí sin registrarte o pedirla por correo.','A free five-step lesson. Open it here without signing up or request it by email.')
  $('#academy [data-act=sendLesson]').textContent=L('Recibir por email','Email me the lesson')
  all('#rest img').forEach(x=>{x.decoding='async';if(!x.closest('#module'))x.loading='lazy'})
@@ -221,11 +224,11 @@ function refine95(){
  const card=$('#planes .individual')
  $('#planes h2').textContent=L('¿Entrenas por tu cuenta o en un club?','Coaching on your own or with a club?')
  card.querySelector('h3').textContent=L('Entrenador individual','Individual coach')
- card.querySelector('.rate').innerHTML=en?'<b>7 days free'+(available?'':' at launch')+'</b><span>Then your local annual price</span>':'<b>99,99 € al año</b><span>Equivale a 8,33 €/mes · IVA incluido en España</span>'
- card.querySelector('p').textContent=L('7 días gratis '+(available?'':'al lanzamiento ')+'para usuarios elegibles. Un cobro anual al terminar la prueba. Renovación automática salvo cancelación.','Eligible subscribers only. Apple shows your price before you confirm. Billed annually after the trial. Renews automatically unless cancelled.')
+ card.querySelector('.rate').innerHTML=en?'<b>7 days free'+(available?'':' at launch')+'</b><span>Check your annual price in the App Store</span>':'<b>99,99 € al año</b><span>Equivale a 8,33 €/mes · IVA incluido en España</span>'
+ card.querySelector('p').textContent=L('7 días gratis '+(available?'':'al lanzamiento ')+'para usuarios elegibles. Un cobro anual al terminar la prueba. Renovación automática salvo cancelación.','Eligible subscribers only. Apple shows your price before you confirm. Billed annually after the trial. Renews automatically unless canceled.')
  card.querySelector('.includes').innerHTML='<summary>'+L('Las 7 herramientas incluidas','All 7 tools included')+'</summary><ul>'+names.map(n=>'<li>'+n+'</li>').join('')+'</ul>'
  const club=$('#planes [data-act=plan1]')
- club.textContent=L('Ver licencias y pedir una demo →','Explore licences and request a demo →')
+ club.textContent=L('Ver licencias y pedir una demo →','Explore licenses and request a demo →')
  $('#sticky-cta').removeAttribute('role')
  if(!available){$('#sticky-cta').onclick=e=>{e.preventDefault();act('notify')}}
  const faq=$('#faq details:last-child')
@@ -236,7 +239,7 @@ function refine95(){
 function sales92(){
  const action=available?L('Prueba 7 días gratis','Start your 7-day free trial'):L('Avísame del lanzamiento','Notify me at launch')
  const offer=L('7 días gratis al lanzamiento','7 days free at launch')
- const terms=L('Plan individual para usuarios elegibles. Después, 99,99 €/año en España, IVA incluido. Renovación automática salvo cancelación.','Eligible annual subscribers only. Then the annual price shown in your local App Store. Renews automatically unless cancelled.')
+ const terms=L('Plan individual para usuarios elegibles. Después, 99,99 €/año en España, IVA incluido. Renovación automática salvo cancelación.','For eligible users. After 7 days, Apple charges the annual price shown in your App Store. Renews automatically unless canceled.')
  const main=$('#copy .hero-buttons .btn')
  const cta=spot=>{let b=main.cloneNode(true);b.dataset.spot=spot;return b}
  main.dataset.spot='hero'
@@ -272,14 +275,14 @@ function sales92(){
  $('#jorge .founder-bio').textContent=L('Soy entrenador desde los 16 años. He trabajado con equipos de formación y en la élite internacional.','I’ve coached since I was 16, from youth teams to international competition.')
  const social=document.createElement('div');social.className='path92 wrap';social.append(cta('reviews'));$('#opiniones .wrap').append(social)
  const card=$('#planes .individual')
- card.querySelector('p').textContent=(available?L('7 días gratis','7 days free'):offer)+L(' para usuarios elegibles. IVA incluido en España. Renovación automática salvo cancelación.',' for eligible subscribers. Your local price applies. Renews automatically unless cancelled.')
+ card.querySelector('p').textContent=(available?L('7 días gratis','7 days free'):offer)+L(' para usuarios elegibles. IVA incluido en España. Renovación automática salvo cancelación.',' for eligible subscribers. Your local price applies. Renews automatically unless canceled.')
  if(en)card.querySelector('.rate').innerHTML='<b>Annual plan</b><span>See your local price on the App Store.</span>'
  else card.querySelector('.rate span').textContent='Equivale a 8,33 € al mes. Pago anual.'
  const badge=card.querySelector('.app-store-badge')
  if(available)badge.replaceWith(cta('pricing'))
  else{badge.before(cta('pricing'));badge.className='linkline';badge.textContent=L('Versión actual en App Store ↗','Current version on the App Store ↗')}
  const club=$('#planes [data-act="plan1"]')
- club.closest('article').querySelector('p').textContent=L('Coordina a tus entrenadores, comparte criterios de análisis y gestiona 3 o 5 licencias desde un solo panel.','Bring your coaches together around a common approach to film and manage 3 or 5 licences in one dashboard.')
+ club.closest('article').querySelector('p').textContent=L('Coordina a tus entrenadores, comparte criterios de análisis y gestiona 3 o 5 licencias desde un solo panel.','Bring your coaches together around a common approach to film and manage 3 or 5 licenses in one dashboard.')
  club.textContent=L('Ver opciones para mi club →','Explore club plans →')
  $('#faq .btn')?.remove()
  const last=$('.final .hero-buttons')
@@ -298,7 +301,8 @@ document.addEventListener('click',e=>{
 },true)
 document.addEventListener('play',e=>{
  if(e.target.tagName!=='VIDEO'||e.target.id==='loop95'||e.target.closest('#movie')||e.target.dataset.tracked)return
- const name=e.target.currentSrc.split('/').pop().split('.')[0]
+ const filename=e.target.currentSrc.split('/').pop()
+ const name=filename.startsWith('A-Principal-')?'hero':/^AC[01]\d-/.test(filename)?'lesson_'+Number(filename.slice(2,4)):/^0[1-7]-/.test(filename)?'tool_'+Number(filename[1]):'other'
  e.target.dataset.tracked='1';countLocal('play_'+name)
  e.target.onended=()=>countLocal('completed_'+name)
 },true)
@@ -307,8 +311,8 @@ function proposal(){
  requestAnimationFrame(updateSticky);updateStickyLater();function updateStickyLater(){setTimeout(updateSticky,100)}
  const clips=['B-Redes-Impact-V1','01-Edits-V3','02-Video-Analysis-V2','03-Video-Projection-V2','04-Tactical-Whiteboard-V1',L('A-Principal-ES','A-Principal-V6'),'05-Video-Export-V1']
  const names=L(['Pausa','Seguimiento','Análisis','Proyección','Pizarra','Voz','Exportación'],['Freeze frame','Tracking','Analysis','Projection','Whiteboard','Voice','Export'])
- const heads=L(['Convierte un instante en una explicación','Haz visible lo que ocurre lejos del balón','Encuentra las jugadas que necesitas','Convierte el vestuario en una sala de vídeo','Dibuja la solución','Tu explicación, incluso cuando no estás','Lleva la corrección hasta el jugador'],['Pause before the pass','Reveal the action away from the ball','Find the plays that matter','Turn the locker room into a film room','Draw the solution','Coach beyond practice with your voice','Share the adjustment'])
- const desc=L(['Pregunta a tu equipo quién queda libre. Dibuja la línea de pase y deja correr el vídeo para comprobar la respuesta.','Destaca al jugador que abandona la esquina. Sigue su recorrido mientras el balón cambia de lado.','Etiqueta los bloqueos directos y compara cómo responde tu defensa en distintas posesiones.','Controla la reproducción desde el iPad. Para la jugada en el momento en que tu equipo tiene que decidir.','Pasa del vídeo a la pizarra y muestra dónde debe colocarse cada jugador cuando llega la segunda ayuda.','Graba tu explicación sobre la jugada para que cada jugador pueda repasarla antes del entrenamiento.','Añade el logo del club y exporta el vídeo con las correcciones que quieres que recuerden.'],['Ask who is open. Draw the passing lane, then play the clip to reveal the answer.','Highlight the player leaving the corner. Follow their path as the ball moves across the floor.','Tag pick-and-rolls and compare your coverage across possessions.','Control playback from your iPad. Stop at the moment your team has to make a decision.','Move from film to the board and show where to go when the second defender helps.','Record your explanation over the play so players can revisit it before practice.','Add your club logo and export the clip with the adjustments you want players to remember.'])
+ const heads=L(['Detén la jugada justo antes de la ayuda.','Sigue al jugador clave entre los defensores.','Encuentra cada bloqueo directo.','Lleva la jugada al vestuario.','Del vídeo a la solución táctica.','Tu explicación, incluso cuando no estás.','Envía la corrección a tus jugadores.'],['Freeze the play before the help arrives.','Keep the ball handler in focus.','Find every ball screen.','Bring game film into the locker room.','From film to the whiteboard.','Coach beyond practice.','Send your players the finished clip.'])
+ const desc=L(['Rodea al defensor y pregunta a tu equipo qué espacio deja libre.','Observa cómo sale Luka del bloqueo y por qué tiene espacio para tirar.','Etiqueta la acción, el jugador y el resultado. Filtra por jugador para repasar sus decisiones.','Elige los clips, pausa la imagen y señala la rotación mientras el equipo la ve en pantalla.','Dibuja el ajuste y vuelve al mismo instante del partido para comparar las opciones.','Graba la lectura del bloqueo sobre el vídeo para que el jugador pueda repasarla por su cuenta.','Ordena los clips, añade el escudo del club y revisa el resultado antes de exportar.'],['Circle the defender and ask your team where the open space is.','Watch Luka come off the screen and see where he gets room to shoot.','Tag the play, the player and the outcome. Filter by player to review each decision.','Pick the clips, pause the film and draw the rotation as your team watches.','Draw the adjustment, then return to the same moment in the film to compare options.','Talk your players through the ball screen so they can review your feedback on their own.','Arrange the clips, add your team logo and preview the video before you export.'])
  const movie=i=>{stop();popup('<div class="wide50"><p>'+(i===5?L('DrawSports 5.0 en acción','DrawSports 5.0 in action'):i===0?L('Resumen','Overview'):heads[i])+L(i===5?' · Vídeo en español':' · Vídeo en inglés',' · English')+'</p><video controls autoplay playsinline src="/media/'+clips[i]+'.mp4?v=7"></video><div class="path92" id="video92"></div></div>');let b=$('#copy .hero-buttons .btn').cloneNode(true);b.dataset.spot='video';b.onclick=()=>modal.close();$('#video92').append(b)}
  const img=i=>'/media/'+(en?'EN':'ES')+'0'+(i+1)+'.jpg'
  $('#movie')?.remove()
@@ -319,7 +323,7 @@ function proposal(){
  const demo=$('#copy [data-act=demo]')
  demo.removeAttribute('data-act');demo.textContent=L('▷ Ver en 15 s','▷ Watch in 15s');demo.onclick=()=>movie(0)
  const cta=L('Prueba 7 días gratis','Start your 7-day free trial')
- const terms=L('Para usuarios elegibles del plan individual. Después, 99,99 €/año en España, IVA incluido. Renovación automática salvo cancelación.','Eligible individual annual subscribers only. Then the local annual price shown by Apple. Renews automatically unless cancelled.')
+ const terms=L('Para usuarios elegibles del plan individual. Después, 99,99 €/año en España, IVA incluido. Renovación automática salvo cancelación.','Eligible individual annual subscribers only. Then the local annual price shown by Apple. Renews automatically unless canceled.')
  const offer=available?L('7 días gratis','7 days free'):L('7 días gratis al lanzamiento','7 days free at launch')
  $('#copy .hero-buttons').insertAdjacentHTML('afterend','<p class="terms50"><strong>'+offer+'</strong> · '+terms+'</p>')
  if(available){$('#copy .hero-buttons a').textContent=cta;$('#sticky-cta').textContent=cta;$('.final a').textContent=cta}
@@ -327,8 +331,8 @@ function proposal(){
  const faq=all('#faq details')
  faq[3].querySelector('summary').textContent=L('¿Cómo funcionan los 7 días gratis?','How does the 7-day free trial work?')
  faq[3].querySelector('p').textContent=terms+L(' Consulta la oferta en la App Store y gestiona la cancelación en Ajustes → tu nombre → Suscripciones.','Check your offer in the App Store and manage cancellation in Settings → your name → Subscriptions.')
- faq.at(-1).querySelector('summary').textContent=L('¿Conservo mi licencia Lifetime?','Can I keep my Lifetime licence?')
- faq.at(-1).querySelector('p').textContent=L('Sí. Las licencias Lifetime adquiridas se mantienen. Esta modalidad ya no está disponible para nuevas compras.','Yes. Existing Lifetime licences remain valid. Lifetime is closed to new purchases.')
+ faq.at(-1).querySelector('summary').textContent=L('¿Conservo mi licencia Lifetime?','Can I keep my Lifetime license?')
+ faq.at(-1).querySelector('p').textContent=L('Sí. Las licencias Lifetime adquiridas se mantienen. Esta modalidad ya no está disponible para nuevas compras.','Yes. Existing Lifetime licenses remain valid. Lifetime is closed to new purchases.')
  $('#novedades h2').textContent=L('Del primer clip al vídeo que recibe tu equipo.','From the first clip to the film your team receives.')
  const tabs=$('#novedades .tabs')
  tabs.innerHTML=names.map(n=>'<button>'+n+'</button>').join('')
@@ -342,7 +346,7 @@ function proposal(){
   releaseDemo()
   const [file,duration]=demos[i],src='/media/tools/'+file+'-'+L('ES','EN')+'.mp4'
   Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
-  const seconds=L(String(duration).replace('.',',')+' s',duration+'s')
+  const seconds=Math.round(duration)+L(' s','s')
   $('#module').innerHTML='<div class="module-media"><button type="button" style="position:relative;cursor:pointer" aria-haspopup="dialog" aria-label="'+L('Ver vídeo · ','Watch video · ')+heads[i]+'"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 <button type="button" data-screenshot aria-haspopup="dialog" style="width:auto;display:inline-block;font:inherit;color:inherit;min-height:24px;padding:0 4px">'+L('Ampliar captura','Enlarge screenshot')+' ↗</button></small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
   const frame=$('#module .module-media button'),clip=frame.querySelector('video')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -391,6 +395,12 @@ function proposal(){
    popup('<div class="wide50"><p>'+heads[i]+'</p><video controls autoplay playsinline src="'+src+'"></video><div class="path92" id="video92"></div></div>')
    const b=$('#copy .hero-buttons .btn').cloneNode(true)
    b.dataset.spot='video';b.onclick=()=>modal.close();$('#video92').append(b)
+   const next=(i+1)%demos.length
+   const advance=document.createElement('button')
+   advance.className='salesText'
+   advance.textContent=(next?L('Siguiente · ','Next · '):L('Volver a ','Back to '))+names[next]+' →'
+   advance.onclick=()=>{ $('#inside video').pause();tabs.children[next].click();$('#module .module-copy button').click();modal.scrollTop=0;$('#inside video').focus({preventScroll:true}) }
+   $('#video92').append(advance)
   }
  }
  show(0)
@@ -458,7 +468,7 @@ function launch(){
  note.insertAdjacentHTML('beforeend','<small>'+L('Ejemplo ilustrativo · 12 s','Illustrative example · 12 sec')+'</small>')
  endComparison()
  let proof=document.createElement('a')
- proof.id='earlyReview';const reviewURL='https://apps.apple.com/es/app/drawsports/id6756434573?l=en-GB'
+ proof.id='earlyReview';const reviewURL=L('https://apps.apple.com/es/app/drawsports/id6756434573?l=es','https://apps.apple.com/app/drawsports/id6756434573?l=en-US')
  proof.href=reviewURL;proof.target='_blank';proof.rel='noopener noreferrer'
  const reviewLabel=L('Ver reseñas en la App Store ↗','Read reviews on the App Store ↗')
  proof.title=reviewLabel
@@ -521,7 +531,7 @@ function endComparison(){
  }
 }
 function clubPage(){
- let t=L(['Una misma herramienta para todo tu cuerpo técnico.','Revisa una posesión con tus ayudantes y lleva la misma corrección al entrenamiento.','3 licencias','Para un entrenador y dos ayudantes.','5 licencias','Para un cuerpo técnico más amplio.','Más de 5','Prepara una consulta a medida para tu club.'],['One tool for your entire coaching staff.','Review a possession with your assistants and take the same adjustment to practice.','3 licenses','For a coach and two assistants.','5 licenses','For a larger coaching staff.','More than 5','Prepare a tailored request for your club.'])
+ let t=L(['Una misma herramienta para todo tu cuerpo técnico.','Revisa una posesión con tus ayudantes y lleva la misma corrección al entrenamiento.','3 licencias','Para un entrenador y dos ayudantes.','5 licencias','Para un cuerpo técnico más amplio.','Más de 5','Prepara una consulta a medida para tu club.'],['One tool for your entire coaching staff.','Review a possession with your assistants and take the same adjustment to practice.','3 licenses','For a coach and two assistants.','5 licenses','For a larger coaching staff.','More than 5','Get a custom quote for your club.'])
  $('#clubes').innerHTML='<div class="wrap block founder-copy"><button id="backClub">← DrawSports</button>'+blockTitle(L('Clubes y equipos','Clubs and teams'),t[0])+'<p class="subtitle">'+t[1]+'</p><div class="grid">'+[2,4,6].map((n,i)=>'<button class="feature-card choice" aria-pressed="'+(i===0)+'"><h3>'+t[n]+'</h3><span>'+t[n+1]+'</span></button>').join('')+'</div><div class="clubAction"><p id="clubDetail" aria-live="polite"></p>'+btn(L('Solicitar una demostración','Request a demo'),'requestClub')+' '+link(priceHref(),L('Consultar precios ↗','View pricing ↗'),'btn btn-secondary')+'</div></div>'
  let options=all('.choice')
  options.forEach((b,i)=>b.onclick=()=>{
@@ -552,33 +562,51 @@ function requestClub(){
 
 
 }
+let answer5=null
 function lesson95(n){
- const lessons=L([
- ['Prepara el vídeo','Abre un partido en tu iPad y elige una posesión que termine en un tiro liberado. ¿Qué quieres que vea tu equipo?',2],
- ['Recorta la jugada','Retrocede hasta dos segundos antes del bloqueo. Marca el clip y etiquétalo como «Bloqueo directo» para encontrarlo al preparar la sesión.',2],
- ['Detén el pase','Congela la acción justo antes del pase. Dibuja el camino del base y la continuación del pívot. Evita cubrir las posiciones de los defensores.',1],
- ['Identifica la ayuda','En esta defensa, el jugador de la esquina del lado débil frena al pívot. El alero de ese lado debe bajar a cubrir el tiro. ¿A quién destacarías para explicar la segunda rotación?',0],
- ['Proyecta y pregunta','Enseña primero el clip sin dibujos. Pregunta «¿Quién cubre la esquina?». Repite con las flechas y pide al alero que explique cuándo empieza su rotación.',3]
+ if(!n)answer5=null
+ const steps=L([
+ ['Elige el bloqueo directo','En Proyección de vídeo, selecciona P&R para ver los bloqueos directos. Fíjate en el jugador de amarillo que lleva el balón.'],
+ ['Pausa al salir del bloqueo','El defensor del balón se queda detrás. Antes de dibujar, mira quién está entre el balón y la canasta.'],
+ ['¿Quién frena la penetración?','El base supera el bloqueo. ¿A quién señalarías?'],
+ ['Señala al defensor y las opciones','Rodea en rojo al defensor que contiene el balón. Las flechas amarillas muestran dos caminos posibles. Pregunta al base qué haría si el defensor se acerca.'],
+ ['Revisa la jugada completa','Reproduce los 20 segundos y pausa antes de que aparezca el círculo. ¿Reconoces al defensor?']
  ],[
- ['Prepare your film','Open a game on your iPad. Find a possession ending in an open shot. What should the team notice?',2],
- ['Clip the play','Start two seconds before the screen. Tag your clip “Pick and roll” so you can find it for the team session.',2],
- ['Pause before the pass','Freeze the frame before the pass. Draw the guard’s route and the roll without covering the defenders.',1],
- ['Identify the help','In this coverage, the weak-side corner defender stops the roll. The wing on that side drops to cover the shot. Who would you highlight to teach the second rotation?',0],
- ['Present and ask','Play the clip without annotations. Ask “Who covers the corner?” Replay with arrows and ask the wing to explain when to rotate.',3]
+ ['Find the ball screen','In Video Projection, select P&R to find the pick-and-roll clips. Watch the player in yellow with the ball.'],
+ ['Pause as the guard turns the corner','The on-ball defender trails the play. Before you draw, look between the ball and the basket.'],
+ ['Who can stop the drive?','The guard turns the corner. Who would you highlight?'],
+ ['Highlight the defender and the options','Circle the defender containing the ball in red. The yellow arrows show two possible routes. Ask the guard what to do if the defender steps up.'],
+ ['Watch the full play','Play the 20-second demo and pause before the circle appears. Can you spot the defender?']
  ])
- const [heading,body,img]=lessons[n]
- let question=n===3?'<div class="answers"><button type="button">'+L('El base','The guard')+'</button><button type="button">'+L('El alero del lado débil','The weak-side wing')+'</button></div><p id="feedback" aria-live="polite"></p>':''
- popup('<small>DrawSports Academy · '+(n+1)+' / 5</small><progress max="5" value="'+(n+1)+'"></progress><h3>'+heading+'</h3>'+(img?'<img class="lessonShot" src="'+assets[img]+'" alt=""><small>'+L('Captura de referencia','Reference screenshot')+'</small>':'')+'<p>'+body+'</p>'+question+(n<4?btn(L('Siguiente →','Next →'),'class'+(n+1)):btn(L('Ver la jugada','Watch the play'),'demo'))+(n?btn(L('Atrás','Back'),'class'+(n-1),true):''))
- if(n===4){$('#inside').insertAdjacentHTML('beforeend',btn(L('Recibir la clase por email','Email me the lesson'),'sendLesson',true));let next=$('#copy .hero-buttons .btn').cloneNode(true);next.dataset.spot='academy';$('#inside').append(next)}
- if(n===4)$('#inside').insertAdjacentHTML('beforeend','<p>'+link('https://drawsports.app/videos/corner-'+(en?'en':'es')+'.html',L('Ver ejemplo · La ayuda que abre el pase ↗','Watch · How the help opens up the pass ↗'))+'</p>')
-
+ const [heading,body]=steps[n]
+ const visual=n===4?'<video class="lessonShot" controls playsinline preload="metadata" poster="'+projectionFrame(4)+'" src="/media/tools/04-Projection-'+L('ES','EN')+'.mp4"></video>':'<img class="lessonShot" src="'+projectionFrame(n+1)+'" alt="'+heading+'">'
+ const quiz=n===2?'<div class="answers"><button type="button">'+L('El perseguidor','The trailing defender')+'</button><button type="button">'+L('El defensor del bloqueador','The screener’s defender')+'</button></div><p id="feedback" aria-live="polite"></p>':''
+ const next=n===4?'<button class="btn btn-primary" id="finishClass">'+L('Ir a los 12 microtutoriales','Explore all 12 tutorials')+'</button>':btn(L('Siguiente →','Next →'),'class'+(n+1))
+ popup('<div class="guided5"><small>DrawSports Academy · '+(n+1)+' / 5</small><progress max="5" value="'+(n+1)+'"></progress><h3 tabindex="-1">'+heading+'</h3>'+visual+'<p>'+body+'</p>'+quiz+'<div class="guideNav">'+(n?btn(L('Atrás','Back'),'class'+(n-1),true):'')+next+'</div></div>')
+ $('#inside h3').focus({preventScroll:true})
  modal.scrollTop=0
- all('.answers button').forEach((b,i)=>b.onclick=()=>{
- all('.answers button').forEach(c=>c.setAttribute('aria-pressed',c===b))
- $('#feedback').textContent=i?L('Exacto. Al bajar el alero se protege el tiro de la esquina.','Exactly. The wing drops to cover the corner shot.'):L('Mira el lado débil. El alero debe cubrir al tirador cuando llega la primera ayuda.','Look at the weak side. The wing covers the shooter when the first help arrives.')
- })
+ if(n===2){
+  const buttons=all('#inside .answers button'),forward=$('#inside [data-act=class3]')
+  function select(i){
+   answer5=i
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   forward.disabled=i!==1
+   $('#feedback').textContent=i===null?'':i===1?L('Exacto. Está entre el balón y el aro. Ahora mira cómo señalarlo.','Correct. He’s between the ball and the rim. Now see how to highlight him.'):L('Ese defensor llega por detrás. Busca al que tiene el pecho orientado al balón.','That defender is trailing. Look for the one facing the ball.')
+  }
+  buttons.forEach((b,i)=>b.onclick=()=>select(i))
+  select(answer5)
+ }
+ if(n===4)$('#finishClass').onclick=()=>{
+  $('#inside video').pause()
+  modal.close()
+  if(location.hash!=='#academy')location.hash='academy'
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   $('#library details').open=true
+   $('#library summary').focus({preventScroll:true})
+   $('#library').scrollIntoView({block:'start',behavior:'instant'})
+  }))
+ }
 }
-
 function compact(){
  const el=(tag,cls,html='')=>{let node=document.createElement(tag);node.className=cls;node.innerHTML=html;return node}
  const fold=(title,...nodes)=>{let item=el('details','fold','<summary>'+title+'</summary>');item.append(...nodes);return item}
@@ -700,13 +728,9 @@ function compareView(n){
  $('.still g').style.display=n===2?'':'none'
  ($('#trackCue')||$('#cue')).textContent=L(['¿Qué ocurre lejos del balón?','Observa al defensor que protege el aro.','Si el pívot continúa, da un paso hacia la línea de pase.'],['What happens off the ball?','Watch the defender protecting the rim.','If the screener rolls, step into the passing lane.'])[n]
 }
-function teach(n){
- const lessons=L([['Elige una posesión','Busca un bloqueo directo y corta el clip dos segundos antes del contacto. Así el equipo verá de dónde llega la ayuda.'],['Detén la imagen','Antes del pase al pívot, pregunta quién va a proteger el aro. Dibuja la primera ayuda y deja que tus jugadores encuentren al tirador libre.'],['Enséñalo al equipo','Proyecta el clip sin marcas. Deja que un jugador señale al defensor que baja a la esquina. Repite con las flechas y compara.']],[['Pick a possession','Find a pick and roll. Start the clip two seconds before contact so everyone sees where help comes from.'],['Freeze the play','Before the pocket pass, ask who protects the rim. Draw the first help and ask the team to spot the open shooter.'],['Present to your team','Project the unmarked clip. Ask a player to point out who rotates to the corner. Replay with arrows and compare.']])
- popup('<small>Academy · '+(n+1)+' / 3</small><h3>'+lessons[n][0]+'</h3><img class="lessonShot" alt="" src="'+assets[[2,1,3][n]]+'"><p>'+lessons[n][1]+'</p>'+(n<2?btn(L('Siguiente →','Next →'),'class'+(n+1)):btn(L('Ver la jugada','View play'),'demo'))+(n?btn(L('Atrás','Back'),'class'+(n-1),true):''))
-}
 function salesAction(a){
  if(a.startsWith('compare'))compareView(+a.slice(-1))
- if(a.startsWith('class'))teach(+a.slice(-1))
+
  if(a==='sendLesson'){
  lead('academy')
 
@@ -743,7 +767,7 @@ function enhance(){
  $('[data-founder-dots]').removeAttribute('role')
  $('[data-founder-dots]').insertAdjacentHTML('afterend','<div class="carousel-controls"><button data-act="prev" aria-label="'+L('Anterior','Previous')+'">←</button><span id="counter"></span><button data-act="next" aria-label="'+L('Siguiente','Next')+'">→</button></div>')
  all('[data-founder-dots] button').forEach((b,i)=>b.onclick=()=>photo(i));photo(slide)
- $('#academy .two').innerHTML='<figure><img src="'+assets[3]+'" alt="'+L('Pizarra táctica','Tactical whiteboard')+'"><figcaption>'+L('Pizarra de la versión actual','Current version whiteboard')+'</figcaption></figure><div>'+blockTitle('DrawSports Academy',L('¿Quién cubre la esquina?','Who covers the corner?'))+'<p>'+L('Prepara una pregunta para el equipo. Si el defensor de la esquina frena al pívot, ¿quién llega al tirador?','Give the team a question. If the corner defender stops the roll, who closes out to the shooter?')+'</p><br>'+btn(L('Abrir la lección','Open lesson'),'lesson')+'<p>'+link('https://www.youtube.com/@jorgelorenzocoach',L('Canal de Jorge Lorenzo ↗','Jorge Lorenzo on YouTube ↗'))+'</p></div>'
+ $('#academy .two').innerHTML='<figure><img src="'+assets[3]+'" alt="'+L('Pizarra táctica','Tactical whiteboard')+'"><figcaption>'+L('Pizarra de la versión actual','Current version whiteboard')+'</figcaption></figure><div>'+blockTitle('DrawSports Academy',L('¿Quién frena la penetración?','Who can stop the drive?'))+'<p>'+L('Prepara una pregunta para el equipo. Si el defensor de la esquina frena al pívot, ¿quién llega al tirador?','Give the team a question. If the corner defender stops the roll, who closes out to the shooter?')+'</p><br>'+btn(L('Abrir la lección','Open lesson'),'lesson')+'<p>'+link('https://www.youtube.com/@jorgelorenzocoach',L('Canal de Jorge Lorenzo ↗','Jorge Lorenzo on YouTube ↗'))+'</p></div>'
  $('#planes').insertAdjacentHTML('beforeend',link(priceHref(),L('Ver precios y planes vigentes ↗','View current pricing and plans ↗'),'linkline secondary-action'))
  $('#planes [data-act="plan0"]').outerHTML=orig.badge
  $('#faq').insertAdjacentHTML('afterend','<section class="block final founder-copy"><div class="wrap">'+blockTitle('DrawSports 5.0',L('Tu próxima sesión empieza con una jugada.','Your next session starts with one play.'))+'<p>'+L('Recibe el aviso de lanzamiento o descarga hoy la versión disponible para iPad.','Get notified at launch or download the current iPad version today.')+'</p><div class="hero-buttons">'+btn(L('Recibir el aviso','Get notified'),'notify')+orig.badge+'</div>'+link(panelHref(),L('Ya tengo licencia · Acceder al panel','I have a license · Sign in'))+'</div></section>')
@@ -805,22 +829,22 @@ function unified(){
  extras.before(homeExtra)
  extras.id='academyTools'
  extras.insertAdjacentHTML('afterbegin','<h2>'+L('Practica con la pizarra y el vídeo','Practice with film and the whiteboard')+'</h2>')
- $('#firstF .academyF button').outerHTML=go('academy',L('Ir a la clase gratuita →','Explore the free lesson →'),'btn btn-secondary')
+ $('#firstF .academyF button').outerHTML=go('clase',L('Empezar la clase gratuita →','Start the free lesson →'),'btn btn-secondary')
  $('#copy .terms50 a').href='#planes'
  $('#novedades .path92').insertAdjacentHTML('beforeend',go('planes',L('Comparar planes →','Compare plans →')))
  $('#opiniones').insertAdjacentHTML('afterend','<section class="wrap flowCard" id="homePlans"><div><span class="eyebrow">'+L('Precios','Pricing')+'</span><h2>'+L('¿Entrenas por tu cuenta o en un club?','Coaching on your own or with a club?')+'</h2><p>'+L('Plan individual por 99,99 € al año en España. Licencias para 3 o 5 entrenadores desde 285 € al año.','Choose an individual App Store subscription or a club plan for three or five coaches from €285 a year.')+'</p></div>'+go('planes',L('Comparar planes','Compare plans'),'btn')+'</section>')
  const finalLogin=$('.final .linkline')
- if(finalLogin)finalLogin.outerHTML=go('clientes',L('Ya tengo licencia · Área de clientes →','Already have a licence? Customer area →'))
+ if(finalLogin)finalLogin.outerHTML=go('clientes',L('Ya tengo licencia · Área de clientes →','Already have a license? Customer area →'))
  $('#planes .eyebrow').remove()
- $('#planes h2').outerHTML=heading(L('Precios','Pricing'),L('Elige cómo vas a entrenar.','Choose how you coach.'),L('Una licencia para tu iPad, varias para tu cuerpo técnico o el pack con CutSports para trabajar también en Mac.','Choose a single iPad licence, seats for your coaching staff or the CutSports bundle for Mac and iPad.'))
+ $('#planes h2').outerHTML=heading(L('Precios','Pricing'),L('Elige tu plan.','Find the right plan for you.'),L('Una licencia para tu iPad, varias para tu cuerpo técnico o el pack con CutSports para trabajar también en Mac.','Choose a single iPad license, seats for your coaching staff or the CutSports bundle for Mac and iPad.'))
  const pc=all('#planes .feature-card')
  $('#planes .secondary-action')?.remove()
  const pack=pc[2]
- pack.querySelector('h3').insertAdjacentHTML('afterend','<div class="rate"><b>'+L('250 € al año','€250 a year')+'</b><span>'+L('30 días de prueba del pack','30-day bundle trial')+'</span></div>')
+ pack.querySelector('h3').insertAdjacentHTML('afterend','<div class="rate"><b>'+L('250 € al año','€250 a year')+'</b><span>'+L('30 días de prueba del pack · Se requiere tarjeta','30-day bundle trial · Card required')+'</span></div>')
  pack.querySelector('p').textContent=L('Analiza con CutSports en Mac y lleva el trabajo a DrawSports en un iPad. Los 30 días se aplican al pack.','Analyze with CutSports on Mac and bring the session to DrawSports on one iPad. The 30-day trial applies to the bundle.')
  pack.querySelector('.marker').outerHTML=outside(en?'https://cutsports.app/en/pricing/?plan=pack':'https://cutsports.app/pricing/?plan=pack',L('Ver pack en CutSports','View bundle on CutSports'),'marker')
  pack.querySelector('.linkline').outerHTML=go('pack',L('Ya tengo CutSports en Mac','I already use CutSports on Mac'))
- $('#planes [data-act="plan1"]').outerHTML=go('clubes',L('Comparar licencias y pedir demo →','Compare licences and request a demo →'),'marker')
+ $('#planes [data-act="plan1"]').outerHTML=go('clubes',L('Comparar licencias y pedir demo →','Compare licenses and request a demo →'),'marker')
  pricing.insertAdjacentHTML('beforeend','<div id="packInfo" class="flowCard"><div><span class="eyebrow">'+L('Para clientes de CutSports Pro','For CutSports Pro subscribers')+'</span><h2>'+L('Añade DrawSports por 51 € al año','Add DrawSports for €51 a year')+'</h2><p>'+L('Amplía tu licencia de Mac con un iPad usando la misma cuenta. Identifícate con el correo de tu suscripción.','Extend your Mac subscription to one iPad using the same account. Sign in with your subscription email.')+'</p></div>'+go('clientes',L('Ir al área de clientes','Go to customer area'),'btn btn-secondary')+'</div><p class="finePrint">'+L('Precios anuales con IVA incluido en España. Apple muestra el precio y la elegibilidad de la prueba individual en tu país. Los planes de equipo se gestionan desde el panel del club.','Annual prices include VAT in Spain. Apple shows your local individual price and trial eligibility. Team plans are managed in the club dashboard.')+'</p><div class="trackNext">'+go('academy',L('Antes de elegir, prueba una clase gratis →','Try a free lesson before choosing →'))+'</div>')
  $('#clubes .section-intro h2').outerHTML='<h1>'+$('#clubes .section-intro h2').textContent+'</h1>'
  $('#backClub').textContent=L('← Comparar todos los planes','← Compare all plans')
@@ -829,28 +853,48 @@ function unified(){
  $('#clubes .wrap').insertAdjacentHTML('beforeend','<div class="trackNext">'+go('academy',L('Ver una clase para entrenadores →','Explore a coaching lesson →'))+go('clientes',L('Ya gestiono un club →','I already manage a club →'))+'</div>')
  const detailLabel=L('Ver vídeo','Watch video')
  academy.className='wrap'
- academy.innerHTML=heading('DrawSports Academy',L('Aprende con una jugada real.','Learn from a game situation.'),L('Empieza sin registrarte. Aprende a seleccionar un clip, señalar una ayuda y explicar la siguiente rotación.','Start without signing up. Learn to choose a clip, highlight help defense and teach the next rotation.'))+
- '<div class="lessonGrid flowCard"><img decoding="async" loading="lazy" src="/media/'+(en?'EN':'ES')+'02.jpg" alt="'+L('Seguimiento de jugadores en DrawSports','Player tracking in DrawSports')+'"><div><span class="eyebrow">'+L('Clase gratuita · 5 pasos','Free lesson · 5 steps')+'</span><h2>'+L('¿Quién cubre la esquina?','Who covers the corner?')+'</h2><p>'+L('El defensor sale a frenar la continuación del pívot. Sigue la jugada, identifica quién debe rotar y comprueba tu respuesta.','A defender steps up to stop the roller. Follow the play, decide who needs to rotate and check your answer.')+'</p><div class="lessonActions">'+btn(L('Empezar clase','Start lesson'),'class0')+btn(L('Recibir por email','Email me the lesson'),'sendLesson',true)+'</div></div></div>'+
- '<div class="lessonRow">'+L([['Edición','Pausa la jugada y rodea al defensor que ayuda.'],['Pizarra táctica','Dibuja la alternativa antes de volver al vídeo.'],['Proyección','Filtra los bloqueos directos y marca los desplazamientos.']],[['Editing','Pause the play and circle the help defender.'],['Tactical whiteboard','Draw the alternative before returning to the film.'],['Projection','Filter for ball screens and draw arrows to show player movement.']]).map(([a,b],i)=>'<article class="flowCard"><h3>'+a+'</h3><p>'+b+'</p><button data-lesson="'+i+'">▷ '+detailLabel+' · '+[22,23,20][i]+' s'+'</button></article>').join('')+'</div>'
- const videos=['AC05','AC11','AC09'].map(id=>'academy/'+id+L('-ES','-EN'))
- all('[data-lesson]').forEach((b,i)=>b.onclick=()=>{
- countLocal('academy_video_'+i)
- popup('<div class="wide50"><p>'+b.parentElement.querySelector('h3').textContent+L(' · Vídeo en español',' · Video in English')+'</p><video controls playsinline autoplay src="/media/'+videos[i]+'.mp4"><track kind="subtitles" srclang="'+L('es','en')+'" label="'+L('Español','English')+'" src="/media/'+videos[i]+'.vtt" default></video><div class="trackNext">'+go('planes',L('Ver precios','See pricing'),'btn')+'</div></div>')
- })
+ academy.innerHTML=heading('DrawSports Academy',L('Aprende con una jugada real.','Learn with real game footage.'),L('Empieza sin registrarte. Sigue una posesión paso a paso o elige un microtutorial.','Start without signing up. Follow one possession step by step or choose a short tutorial.'))+
+ '<div class="lessonGrid flowCard"><img decoding="async" loading="lazy" src="'+projectionFrame(2)+'" alt="'+L('Análisis de la ayuda defensiva en DrawSports 5.0','Help defense in DrawSports 5.0')+'"><div><span class="eyebrow">'+L('Clase gratuita · 5 pasos','Free lesson · 5 steps')+'</span><h2>'+L('¿Quién frena la penetración?','Who can stop the drive?')+'</h2><p>'+L('Pausa el bloqueo directo, identifica al defensor que contiene al base y comprueba tu lectura en el vídeo.','Pause the pick and roll, identify the defender who can stop the drive and check your read against the video.')+'</p><div class="lessonActions">'+btn(L('Empezar clase','Start lesson'),'class0')+btn(L('Recibir por email','Email me the lesson'),'sendLesson',true)+'</div></div></div>'+
+ '<section id="library"></section>'
+ // Keep optional simulator exercises out of the guided Academy flow.
+ const simulator=$('#mini92')
+ for(const fold of extras.querySelectorAll(':scope > details')){
+  if(fold===simulator)continue
+  if(fold.querySelector('[data-act^="compare"],[data-act^="step"]'))simulator.append(fold)
+  else homeExtra.append(fold)
+ }
+ // Preserve the legacy exercise off the commercial route.
+ simulator.remove()
+ const resources=document.createElement('details')
+ resources.className='fold'
+ resources.innerHTML='<summary>'+L('Más sobre DrawSports','More about DrawSports')+'</summary>'
+ resources.append(...homeExtra.children)
+ homeExtra.append(resources)
+ extras.querySelector('h2')?.remove()
+ setupLibrary(cta)
  extras.insertAdjacentHTML('beforeend','<div class="trackNext">'+go('planes',L('Comparar planes','Compare plans'),'btn')+outside('https://www.youtube.com/@jorgelorenzocoach',L('Canal de Jorge Lorenzo','Jorge Lorenzo on YouTube'),'linkline')+'</div>')
  const panel='https://panel.drawsports.app/'+(en?'en':'es')
  const support='mailto:help@basketouch.com'
  const clients=document.createElement('section')
  clients.id='clientPage';clients.className='wrap'
- clients.innerHTML=heading(L('Área de clientes','Customer area'),L('Gestiona tu licencia.','Manage your licence.'),L('Elige dónde contrataste DrawSports para acceder al servicio correcto.','Choose where you purchased DrawSports to manage your subscription.'))+
+ clients.innerHTML=heading(L('Área de clientes','Customer area'),L('Gestiona tu licencia.','Manage your license.'),L('Elige dónde contrataste DrawSports para acceder al servicio correcto.','Choose where you purchased DrawSports to manage your subscription.'))+
  '<div class="clientGrid">'+[
- [L('Clubes y licencias web','Clubs and web licences'),L('Panel de gestión','Management dashboard'),L('Accede con la cuenta de tu organización para invitar entrenadores, revisar las licencias y gestionar los accesos del equipo.','Sign in with your organization account to invite coaches, review licences and manage team access.'),outside(panel,L('Acceder al panel','Sign in to dashboard'))],
+ [L('Clubes y licencias web','Clubs and web licenses'),L('Panel de gestión','Management dashboard'),L('Accede con la cuenta de tu organización para invitar entrenadores, revisar las licencias y gestionar los accesos del equipo.','Sign in with your organization account to invite coaches, review licenses and manage team access.'),outside(panel,L('Acceder al panel','Sign in to dashboard'))],
  ['App Store',L('Suscripción individual','Individual subscription'),L('Si compraste desde el iPad, abre Ajustes → tu nombre → Suscripciones → DrawSports. Apple gestiona la renovación y la cancelación.','If you subscribed on iPad, open Settings → your name → Subscriptions → DrawSports. Apple manages renewal and cancellation.'),outside('https://apps.apple.com/account/subscriptions',L('Gestionar en Apple','Manage with Apple'),'btn btn-secondary')],
  ['Mac + iPad',L('Ya tengo CutSports','I have CutSports'),L('Usa el correo de tu suscripción de CutSports Pro para añadir DrawSports por 51 € al año.','Use your CutSports Pro subscription email to add DrawSports for €51 a year.'),go('pack',L('Ver ampliación','View add-on'),'btn btn-secondary')],
  [L('Ayuda','Help'),L('Soporte de DrawSports','DrawSports support'),L('Indica el modelo de iPad, la versión de la app y qué ocurrió. No incluyas contraseñas ni datos bancarios.','Include your iPad model, app version and what happened. Leave out passwords and payment details.'),outside(support,'help@basketouch.com','linkline')]
  ].map(([tag,h,p,b])=>'<article class="clientCard flowCard"><span class="eyebrow">'+tag+'</span><h2>'+h+'</h2><p>'+p+'</p>'+b+'</article>').join('')+'</div>'+
- '<p class="finePrint">'+L('El panel y Apple se abren en otra pestaña.','The dashboard and Apple open in a new tab.')+'</p><div class="trackNext">'+go('academy',L('Aprender con Academy','Learn with Academy'))+go('planes',L('Comparar licencias','Compare licences'))+'</div>'
+ '<p class="finePrint">'+L('El panel y Apple se abren en otra pestaña.','The dashboard and Apple open in a new tab.')+'</p><div class="trackNext">'+go('academy',L('Aprender con Academy','Learn with Academy'))+go('planes',L('Comparar licencias','Compare licenses'))+'</div>'
+
+ const previousVersion=faq.querySelectorAll('details')[1]
+ const customerHelp=document.createElement('section')
+ customerHelp.className='compact-details recovery5'
+ customerHelp.innerHTML='<h2>'+L('¿Ya usabas DrawSports?','Already using DrawSports?')+'</h2><details class="fold"><summary>'+L('Recuperar una compra o una licencia Lifetime','Restore a purchase or a Lifetime license')+'</summary><p>'+L('Si compraste en la App Store, usa la misma cuenta de Apple y busca la opción de restaurar compras en la app. Las licencias Lifetime anteriores siguen vigentes. Si compraste en la web, inicia sesión con el correo de compra y el código que recibirás.','For App Store purchases, use the same Apple Account and look for the restore purchases option in the app. Existing Lifetime licenses remain valid. For web purchases, sign in with your purchase email and the code sent to you.')+'</p><a href="mailto:help@basketouch.com">help@basketouch.com</a></details>'
+ customerHelp.append(previousVersion)
+ clients.append(customerHelp)
  rest.insertBefore(clients,faq)
+ $('#clubes .clubAction').insertAdjacentHTML('afterend','<ol class="stepsF teamSteps5">'+L([['Elige','3 o 5 licencias para el cuerpo técnico, o pide una propuesta para más de 5.'],['Invita','El administrador asigna las licencias desde el panel del club.'],['Empieza','Cada entrenador entra en su iPad con el correo de la invitación.']],[['Choose','Select 3 or 5 licenses, or request a quote for a larger staff.'],['Invite','The administrator assigns licenses in the club dashboard.'],['Get started','Each coach signs in on their iPad with the email used for the invitation.']]).map(([h,t],i)=>'<li><h3>0'+(i+1)+' · '+h+'</h3><p>'+t+'</p></li>').join('')+'</ol>')
+ 
  const tabs=all('#planes .planTabs button')
  const seats=all('#clubes .choice')
  const previous=new URLSearchParams(location.search)
@@ -861,7 +905,7 @@ function unified(){
  const u=new URL(location.href)
  if(i>0)u.searchParams.set('planTab',i);else u.searchParams.delete('planTab')
  if(j>0)u.searchParams.set('clubTab',j);else u.searchParams.delete('clubTab')
- for(const a of all('.lang-switch a')){const dest=new URL(u.href);dest.pathname=a.lang==='en'?'/en/':'/';dest.searchParams.delete('lang');dest.searchParams.delete('vista');a.href=dest.href;a.onclick=null}
+ for(const a of all('.lang-switch a')){const dest=new URL(u.href);dest.pathname=a.lang==='en'?'/en/':'/';dest.searchParams.delete('lang');dest.searchParams.delete('vista');dest.searchParams.delete('email');a.href=dest.href;a.onclick=null}
  }
  if(['1','2'].includes(previous.get('planTab')))tabs[Number(previous.get('planTab'))].click()
  if(['1','2'].includes(previous.get('clubTab')))seats[Number(previous.get('clubTab'))].click()
@@ -873,7 +917,7 @@ function unified(){
  const controls=[...new Set(Object.values(basePages).flat())]
  const headerButton=$('#topAction')
  const labelsMap={plans:'planes',avisos:'planes',planes:'planes',precios:'planes',pricing:'planes',pack:'planes',clubes:'clubes',clubs:'clubes',academy:'academy',clase:'academy',mini92:'academy',clientes:'clientes',customers:'clientes',ayuda:'clientes'}
- const anchors={faq:'#faq',ayuda:'#faq',pack:'#packInfo',opiniones:'#opiniones',novedades:'#novedades',jorge:'#jorge',deportes:'#sportsPanel',mini92:'#mini92'}
+ const anchors={faq:'#faq',ayuda:'#faq',pack:'#packInfo',opiniones:'#opiniones',novedades:'#novedades',jorge:'#jorge',deportes:'#sportsPanel',mini92:'#library'}
  const navLinks=all('#nav .route')
  let active=''
  function route(){
@@ -888,7 +932,7 @@ function unified(){
  active=target;document.body.dataset.view=target
  navLinks.forEach((a,i)=>{if(routes[i]===target)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.title=target==='inicio'?homeTitle:labels[routes.indexOf(target)]+' · DrawSports 5.0'
- all('.lang-switch a').forEach(a=>{let u=new URL(location.href);u.pathname=a.lang==='en'?'/en/':'/';u.searchParams.delete('lang');u.searchParams.delete('vista');a.href=u.href})
+ all('.lang-switch a').forEach(a=>{let u=new URL(location.href);u.pathname=a.lang==='en'?'/en/':'/';u.searchParams.delete('lang');u.searchParams.delete('vista');u.searchParams.delete('email');a.href=u.href})
  headerButton.replaceChildren()
  if(target==='clubes')headerButton.innerHTML=btn(L('Solicitar demo','Request demo'),'requestClub')
  else if(target==='clientes')headerButton.innerHTML=go('ayuda',L('Preguntas frecuentes','FAQ'),'btn')
@@ -896,12 +940,13 @@ function unified(){
  else{const b=cta('header');b.textContent=available?L('Prueba 7 días gratis','Try free for 7 days'):L('Avísame','Notify me');headerButton.append(b)}
  if(key==='pack')all('#planes .planTabs button')[2].click()
  syncOptions()
- if(key==='mini92'||key==='deportes')$(anchors[key]).open=true
+ if(key==='deportes'){resources.open=true;$('#sportsPanel').open=true}
  const focusTarget=anchors[key]?$(anchors[key]):target==='inicio'?$('#copy h1'):target==='clubes'?$('#clubes h1'):$(target==='clientes'?'#clientPage h1':'#'+target+' h1')
  if(focusTarget){focusTarget.tabIndex=-1;focusTarget.focus({preventScroll:true})}
  if(anchors[key])focusTarget.scrollIntoView({block:'start',behavior:'instant'})
  else window.scrollTo({top:0,behavior:'instant'})
- if(key==='clase')act('class0')
+ if(key==='clase'){history.replaceState(null,'','#academy');act('class0')}
+ window.dispatchEvent(new Event('salesRoute'))
 
  countLocal('page_'+target)
  }
@@ -920,24 +965,146 @@ function unified(){
  $('#sticky-cta').removeAttribute('role')
  const cookieLink=$('#footer [data-cookie-settings]')
  cookieLink.insertAdjacentHTML('beforebegin',en?'<a href="/en/legal/terms/">Terms</a><a href="/en/legal/refunds/">Refunds</a>':'<a href="/legal/terminos/">Términos</a><a href="/legal/reembolsos/">Reembolsos</a>')
+ all('#footer a').filter(a=>/^(bio[.]jorgelorenzo[.]coach|jorgelorenzo[.]coach)$/.test(a.hostname)).forEach(a=>a.remove())
  const config=window.DRAWSPORTS_CONFIG||{}
+ setupSales(cta,seats,store)
  if(!review && config.paddleClientToken && config.prices){
    for(const [index,n] of [3,5].entries()){
      if(!config.prices[n])continue
      const slot=document.createElement('span')
-     slot.innerHTML='<button class="btn btn-primary" data-plan-seats="'+n+'">'+L('Comprar '+n+' licencias','Buy '+n+' licences')+'</button>'
+     slot.innerHTML='<button class="btn btn-secondary" data-plan-seats="'+n+'">'+L('Comprar '+n+' licencias','Buy '+n+' licenses')+'</button>'
      $('#clubes .clubAction').prepend(slot)
      const update=()=>slot.hidden=seats[index].getAttribute('aria-pressed')!=='true'
      seats.forEach(b=>b.addEventListener('click',update))
      update()
    }
-   if(config.priceAddon){
+   if(config.priceAddon&&config.supabaseUrl&&config.supabaseAnonKey){
      $('#packInfo').insertAdjacentHTML('beforeend','<div id="addon-offer"><button class="btn btn-primary" data-checkout-addon>'+L('Añadir DrawSports','Add DrawSports')+'</button><span id="addon-status" role="status"></span></div>')
    }
- }else if(!review){
+ }
+ if(!review&&!$('#addon-offer')){
    $('#packInfo').insertAdjacentHTML('beforeend','<a class="btn btn-secondary" href="mailto:help@basketouch.com">'+L('Solicitar ampliación','Request add-on')+'</a>')
  }
  route()
 }
 
 unified()
+function setupLibrary(cta){
+ const groups=L(['Primeros pasos','Analizar el partido','Corregir la jugada','Enseñar al equipo','Compartir'],['Getting started','Break down film','Make adjustments','Teach your team','Share'])
+ const chapters=[[0],[1,2,3],[4,5,6],[7,8,9,10],[11]]
+ const titles=L(['Elige tu espacio de trabajo','Crea tu botonera','Etiqueta un bloqueo directo','Filtra las jugadas por jugador','Rodea al defensor que ayuda','Dibuja la trayectoria de la ayuda','Ralentiza solo el momento clave','Prepara los clips para proyectar','Explica una rotación en pantalla','Pasa del vídeo a la pizarra','Dibuja el ajuste y vuelve al vídeo','Exporta con el escudo del club'],['Choose your workspace','Build your tagging panel','Tag a ball screen','Filter plays by player','Circle the help defender','Draw the help rotation','Slow down the key moment','Select clips for your team','Show a rotation on screen','Send a frame to the whiteboard','Draw the adjustment and return to film','Export with your team logo'])
+ const durations=[19,21,21,17,22,21,23,17,20,22,23,21]
+ const library=$('#library')
+ library.innerHTML='<span class="eyebrow">'+L('12 microtutoriales · Menos de 5 minutos','12 short tutorials · Under 5 minutes')+'</span><h2>'+L('¿Qué quieres aprender hoy?','What do you want to learn today?')+'</h2>'+groups.map((label,j)=>'<details '+(j===0?'open':'')+'><summary>'+label+'<small>'+chapters[j].map(k=>durations[k]).reduce((a,b)=>a+b)+' s</small></summary>'+chapters[j].map(k=>'<button class="lessonPick" data-lesson="'+k+'"><span>▷</span>'+titles[k]+'<small>'+durations[k]+' s</small></button>').join('')+'</details>').join('')+'<div class="trackNext"><strong>'+L('Ahora prueba con tu partido.','Now try it with your own film.')+'</strong></div>'
+ library.querySelector('.trackNext').append(cta('academy_library'))
+ function view(i){
+  const path='/media/academy/AC'+String(i+1).padStart(2,'0')+'-'+L('ES','EN')
+  countLocal('academy_video_'+(i+1))
+  $('#inside video')?.pause()
+  popup('<div class="wide50"><p>'+(i+1)+' / 12 · '+titles[i]+'</p><video controls playsinline autoplay src="'+path+'.mp4"><track kind="subtitles" srclang="'+L('es','en')+'" label="'+L('Español','English')+'" src="'+path+'.vtt" default></video><div class="trackNext" id="lessonEnd"></div></div>')
+  modal.scrollTop=0
+  const actions=$('#lessonEnd')
+  if(i>0){
+   const prev=document.createElement('button');prev.className='salesText'
+   prev.textContent=L('← Anterior','← Previous');prev.onclick=()=>view(i-1);actions.append(prev)
+  }
+  if(i<11){
+   const b=document.createElement('button');b.className='salesText'
+   b.textContent=L('Siguiente · ','Next · ')+titles[i+1]+' →'
+   b.onclick=()=>view(i+1);actions.append(b)
+  }else actions.append(cta('academy_12'))
+  const done=document.createElement('button');done.className='salesText'
+  done.textContent=L('Volver a la lista','Back to tutorials')
+  done.onclick=()=>{modal.close();const pick=library.querySelector('[data-lesson="'+i+'"]');pick.closest('details').open=true;pick.focus()}
+  actions.append(done)
+  $('#inside video').focus({preventScroll:true})
+ }
+ all('.lessonPick').forEach(b=>b.onclick=()=>view(Number(b.dataset.lesson)))
+}
+function setupSales(cta,seats,store){
+ const emailLabel=L('Envíame el enlace','Email me the link')
+ const later='<button class="salesText" data-later>'+emailLabel+'</button>'
+ const storeURL=L('https://apps.apple.com/es/app/drawsports/id6756434573','https://apps.apple.com/app/drawsports/id6756434573')
+ const handoff='<div class="handoff">'+L('¿No tienes el iPad a mano? ','No iPad handy? ')+later+' <button data-qr class="salesText">QR</button></div>'
+ $('#copy .terms50').insertAdjacentHTML('afterend',handoff)
+ $('#planes .individual').insertAdjacentHTML('beforeend',handoff.replace(L('¿No tienes el iPad a mano? ','No iPad handy? '),''))
+ function transfer(qr){
+   countLocal(qr?'ipad_qr':'ipad_email')
+   const code='<div class="scan"><img width="156" height="156" src="/media/ipad-'+L('ES','EN')+'.png" alt="QR"><p>'+L('Escanea el código con la cámara del iPad para abrir DrawSports en la App Store.','Scan with your iPad camera to open DrawSports in the App Store.')+'</p></div>'
+   if(qr)popup('<h3>'+L('Abre DrawSports en tu iPad','Open DrawSports on your iPad')+'</h3>'+code+'<div class="trackNext">'+later+'</div>')
+   else lead('ipad')
+   $('#inside').insertAdjacentHTML('beforeend','<div class="transferActions"><button class="salesText" data-copy>'+L('Copiar enlace','Copy link')+'</button>'+(qr?'':'<button data-qr class="salesText">'+L('Mostrar QR','Show QR')+'</button>')+'</div>')
+   $('#inside [data-copy]').onclick=async e=>{
+    let b=e.currentTarget
+    try{await navigator.clipboard.writeText(storeURL);countLocal('ipad_copy');b.textContent=L('Enlace copiado ✓','Link copied ✓')}catch{b.outerHTML='<input aria-label="URL" value="'+storeURL+'" readonly onclick="this.select()">'}
+   }
+   modal.scrollTop=0
+ }
+ document.addEventListener('click',e=>{
+   if(e.target.closest('[data-qr],[data-later]'))transfer(!!e.target.closest('[data-qr]'))
+ })
+ $('#planes .pageHead p').textContent=L('Del análisis del partido a la corrección que recibe tu jugador. Una licencia individual, varias para tu club o el pack con CutSports para Mac.','Go from game film to individual feedback. Choose an individual license, a team plan or the CutSports bundle for Mac.')
+ if(!en)$('#planes .individual .rate').innerHTML='<b>99,99 € al año</b><span><strong>8,33 €/mes</strong> de media · IVA incluido en España</span>'
+ $('#clubes .subtitle').textContent=L('Coordina las correcciones desde la cantera hasta el primer equipo. Cada entrenador trabaja en su iPad y el club gestiona los accesos.','Teach the same reads from your youth teams to your first team. Each coach works on an iPad. Your club manages access.')
+ const benefits=$('#planes .benefitsF')
+ const box=document.createElement('details')
+ box.className='planOutcomes'
+ box.innerHTML='<summary>'+L('Qué puedes hacer con la app','What you can do with DrawSports')+'</summary>'
+ benefits.before(box);box.append(benefits)
+ const examples=L([['Cómo organizar al cuerpo técnico','El administrador invita a los entrenadores y supervisa los accesos. Cada técnico prepara sus clips en el iPad. Para más de cinco entrenadores, solicita una propuesta.'],['Cómo combinar Mac y iPad','Prepara el análisis en CutSports para Mac y trabaja en pista con DrawSports para iPad. Si ya tienes CutSports Pro, consulta la ampliación antes de comprar el pack.']],[['How team access works','An admin invites coaches and manages access. Each coach prepares clips on their own iPad. Request a quote for more than five coaches.'],['How to use Mac and iPad','Analyze film on your Mac in CutSports and coach on the court with DrawSports for iPad. Already using CutSports Pro? Check the add-on before buying the bundle.']])
+ all('#planes .feature-card').slice(1,3).forEach((el,i)=>el.querySelector('p').insertAdjacentHTML('afterend','<details class="planOutcomes"><summary>'+examples[i][0]+'</summary><p>'+examples[i][1]+'</p></details>'))
+ const ask=$('#clubes .clubAction [data-act=requestClub]')
+ ask.classList.remove('btn-secondary');ask.classList.add('btn-primary')
+ $('#clubes .clubAction').insertAdjacentHTML('beforeend','<button class="salesText" id="howClub">'+L('Cómo empezar con tu club →','How to get your club started →')+'</button>')
+ $('#howClub').onclick=()=>{
+  popup('<span class="eyebrow">'+L('Puesta en marcha','Getting started')+'</span><h3>'+L('Tu primera semana como coordinador','Your first week as a coordinator')+'</h3><ol class="rollout">'+L(['Elige las licencias y designa a la persona que gestionará las invitaciones desde el panel.','Invita a cada entrenador. Acordad qué observar en el bloqueo directo antes del próximo partido.','Pide a cada equipo dos clips y comparad en la reunión técnica cuándo llega la ayuda.'],['Choose the number of seats and decide who will manage invitations in the dashboard.','Invite each coach. Agree on what to watch for on ball screens before the next game.','Ask each team for two clips. Compare the timing of the help rotation at your staff meeting.']).map(x=>'<li>'+x+'</li>').join('')+'</ol>'+btn(ask.textContent,'requestClub'))
+ }
+ if(review){
+  const receipt=n=>'<p><a class="salesText" href="/pro/gracias/'+(en?'en/':'')+'?seats='+n+'">'+L('Revisar página posterior a la compra →','Preview the post-purchase page →')+'</a></p>'
+  const test=document.createElement('button');test.className='btn btn-secondary';ask.after(test)
+  const refresh=()=>{
+   const i=seats.findIndex(s=>s.getAttribute('aria-pressed')==='true')
+   test.hidden=i===2
+   test.textContent=L('Comprar ','Buy ')+(i===0?3:5)+L(' licencias',' licenses')
+   test.onclick=()=>popup('<h3>'+seats[i].querySelector('h3').textContent+' · '+seats[i].querySelector('b').textContent+'</h3><p>'+L('Vista previa. Aquí se abriría el pago seguro con Paddle. No se realizará ningún cobro.','Preview. Secure checkout with Paddle would open here. No payment will be taken.')+'</p>'+receipt(i===0?3:5)+btn(L('Solicitar demo','Request demo'),'requestClub'))
+  }
+  seats.forEach(b=>b.addEventListener('click',refresh));refresh()
+  $('#packInfo').insertAdjacentHTML('beforeend','<button class="btn btn-secondary" id="addonReview">'+L('Añadir DrawSports','Add DrawSports')+'</button>')
+  $('#addonReview').onclick=()=>popup('<h3>DrawSports · 51 €</h3><p>'+L('Vista previa del complemento anual para clientes de CutSports Pro. No se realizará ningún cobro.','Preview of the annual add-on for CutSports Pro customers. No payment will be taken.')+'</p>'+receipt(1))
+ }
+ if(review)setupReviewLog()
+ const dock=document.createElement('div')
+ dock.id='salesDock';dock.hidden=true;dock.append(cta('mobile'));dock.insertAdjacentHTML('beforeend',later);document.body.append(dock)
+ function sticky(){
+   const on=document.body.dataset.view==='inicio'&&window.innerWidth<=760&&!modal.open&&!device.classList.contains('big')&&!$('.ds-cookie,.site-header.is-nav-open')
+   dock.hidden=!on||store.getBoundingClientRect().bottom>=0||$('.final').getBoundingClientRect().top<innerHeight||all('#rest a.btn[href*="apps.apple.com"]').some(a=>{let r=a.getBoundingClientRect();return r.height&&r.top>0&&r.top<innerHeight})
+ }
+ for(const evt of ['scroll','resize','salesRoute','drawsports:consent'])window.addEventListener(evt,sticky,{passive:true})
+ modal.addEventListener('close',sticky)
+ new MutationObserver(sticky).observe(document.body,{childList:true})
+ new MutationObserver(sticky).observe($('.site-header'),{attributes:true,attributeFilter:['class']})
+ sticky()
+}
+function setupReviewLog(){
+ const list=[]
+ const log=e=>{
+  if(window.DrawSportsConsent?.accepted()&&typeof e.detail==='string')list.unshift(e.detail.slice(0,80))
+  list.length=Math.min(60,list.length)
+ }
+ window.addEventListener('drawsports:journey',log)
+ window.addEventListener('drawsports:consent',e=>{list.length=0;})
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href*="apps.apple.com"]')
+   if(a)countLocal(a.closest('#earlyReview,.reviewTarget,.reviewLink,.storeReviews')?'reviews_click':'app_store_click')
+ },true)
+ const b=document.createElement('button')
+ b.className='salesText';b.id='reviewSales';b.textContent=L('Vista previa · Revisar medición','Preview · Check tracking')
+ $('#footer').append(b)
+ b.onclick=()=>{
+  popup('<h3>'+L('Recorrido de prueba','Test journey')+'</h3><p>'+L('Solo en esta pestaña. Hub no recibe estos eventos. Un clic en Apple no confirma una instalación ni una prueba gratuita.','This tab only. These events are not sent to Hub. An Apple click does not confirm an install or a trial.')+'</p><p id="salesUTM"></p><ol class="rollout" id="salesLog"></ol>')
+  const info=$('#salesUTM')
+  if(!window.DrawSportsConsent?.accepted()){info.textContent=L('Medición desactivada. Puedes cambiar tus preferencias de cookies.','Measurement off. You can change your cookie preferences.');return}
+  info.textContent=Object.values(window.DrawSportsAttribution?.get()||{}).join(' · ')||L('Sin campaña identificada','No campaign identified')
+  for(const key of list){let li=document.createElement('li');li.textContent=key;$('#salesLog').append(li)}
+ }
+}
