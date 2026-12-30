@@ -293,7 +293,7 @@ function sales92(){
 document.addEventListener('click',e=>{
  let b=e.target.closest('[data-spot]')
  if(b)countLocal('cta_'+b.dataset.spot)
- if(e.target.closest('#module .module-media > button:first-child'))countLocal('zoom_'+$('#module img').src.split('/').pop())
+ if(e.target.closest('#module [data-screenshot]'))countLocal('zoom_'+$('#module img').src.split('/').pop())
  if(e.target.closest('#mini50 [data-act=demo]'))countLocal('interactive_ipad')
 },true)
 document.addEventListener('play',e=>{
@@ -343,7 +343,7 @@ function proposal(){
   const [file,duration]=demos[i],src='/media/tools/'+file+'-'+L('ES','EN')+'.mp4'
   Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
   const seconds=L(String(duration).replace('.',',')+' s',duration+'s')
-  $('#module').innerHTML='<div class="module-media"><button style="position:relative"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 · '+L('Ampliar captura','Enlarge screenshot')+' ↗</small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
+  $('#module').innerHTML='<div class="module-media"><button type="button" style="position:relative;cursor:pointer" aria-haspopup="dialog" aria-label="'+L('Ver vídeo · ','Watch video · ')+heads[i]+'"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 <button type="button" data-screenshot aria-haspopup="dialog" style="width:auto;display:inline-block;font:inherit;color:inherit;min-height:24px;padding:0 4px">'+L('Ampliar captura','Enlarge screenshot')+' ↗</button></small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
   const frame=$('#module .module-media button'),clip=frame.querySelector('video')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
   let paused=reduced
@@ -385,8 +385,8 @@ function proposal(){
   },{threshold:[0,.45]})
   observer.observe(frame)
   releaseDemo=()=>{observer.disconnect();clip.pause();clip.removeAttribute('src');clip.load()}
-  frame.onclick=()=>{clip.pause();popup('<div class="wide50"><img src="'+img(i)+'" alt="'+heads[i]+'"></div>')}
-  $('#module .module-copy button').onclick=()=>{
+  $('#module [data-screenshot]').onclick=()=>{clip.pause();popup('<div class="wide50"><img src="'+img(i)+'" alt="'+heads[i]+'"></div>')}
+  frame.onclick=$('#module .module-copy button').onclick=()=>{
    clip.pause();stop()
    popup('<div class="wide50"><p>'+heads[i]+'</p><video controls autoplay playsinline src="'+src+'"></video><div class="path92" id="video92"></div></div>')
    const b=$('#copy .hero-buttons .btn').cloneNode(true)
