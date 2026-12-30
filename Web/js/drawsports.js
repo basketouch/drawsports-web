@@ -293,7 +293,7 @@ function sales92(){
 document.addEventListener('click',e=>{
  let b=e.target.closest('[data-spot]')
  if(b)countLocal('cta_'+b.dataset.spot)
- if(e.target.closest('#module .module-media button'))countLocal('zoom_'+$('#module img').src.split('/').pop())
+ if(e.target.closest('#module .module-media > button:first-child'))countLocal('zoom_'+$('#module img').src.split('/').pop())
  if(e.target.closest('#mini50 [data-act=demo]'))countLocal('interactive_ipad')
 },true)
 document.addEventListener('play',e=>{
@@ -332,11 +332,66 @@ function proposal(){
  $('#novedades h2').textContent=L('Del primer clip al vídeo que recibe tu equipo.','From the first clip to the film your team receives.')
  const tabs=$('#novedades .tabs')
  tabs.innerHTML=names.map(n=>'<button>'+n+'</button>').join('')
+ const demos=[
+  ['01-Freeze-1x',12],['02-Tracking',4],['03-Video-Analysis-1x',12.5],
+  ['04-Projection-1x',12],['05-Whiteboard-1x',11],
+  ['06-Voice-1x-'+L('ES','EN'),14],['07-Export-1x',12]
+ ]
+ let releaseDemo=()=>{}
  function show(i){
- Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
- $('#module').innerHTML='<div class="module-media"><button><img src="'+img(i)+'" alt="'+heads[i]+'"></button><small>0'+(i+1)+' / 07 · '+L('Ampliar captura','Enlarge screenshot')+' ↗</small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+(i===5?L('Demo completa · 45 s','Full demo · 45s'):i===0?L('Resumen · 15 s','Overview · 15s'):L('Ver vídeo · 15 s','Watch video · 15s'))+'</button></div>'
- $('#module .module-media button').onclick=()=>popup('<div class="wide50"><img src="'+img(i)+'" alt="'+heads[i]+'"></div>')
- $('#module .module-copy button').onclick=()=>movie(i)
+  releaseDemo()
+  const [file,duration]=demos[i],src='/media/tools/'+file+'.mp4'
+  Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
+  const seconds=L(String(duration).replace('.',',')+' s',duration+'s')
+  $('#module').innerHTML='<div class="module-media"><button style="position:relative"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 · '+L('Ampliar captura','Enlarge screenshot')+' ↗</small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
+  const frame=$('#module .module-media button'),clip=frame.querySelector('video')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let paused=reduced
+  function control(right){
+   const b=document.createElement('button')
+   b.type='button'
+   b.style.cssText='position:absolute;right:'+right+'px;bottom:67px;display:grid;place-items:center;cursor:pointer;background:#0b0c11dc;color:white;border:1px solid #ffffff60;border-radius:50%;width:38px;height:38px;font-size:16px'
+   frame.parentElement.append(b)
+   return b
+  }
+  const pause=control(24),sound=i===1?null:control(70)
+  function update(){
+   pause.textContent=clip.ended?'↻':clip.paused?'▶':'Ⅱ'
+   pause.title=clip.ended?L('Repetir','Replay'):clip.paused?L('Reproducir','Play'):L('Pausar','Pause')
+   pause.setAttribute('aria-label',pause.title)
+   if(!sound)return
+   sound.title=clip.muted?L('Activar sonido','Unmute'):L('Silenciar','Mute')
+   sound.setAttribute('aria-label',sound.title)
+   sound.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="'+(clip.muted?'M16 10l5 5m0-5-5 5':'M16 8q4 4 0 8M19 5q7 7 0 14')+'"/></svg>'
+  }
+  function run(){
+   if(!clip.hasAttribute('src'))clip.src=src
+   clip.play().catch(update)
+  }
+  clip.muted=true
+  clip.onplaying=()=>{clip.style.opacity=1;update()}
+  clip.onpause=clip.onended=update
+  pause.onclick=()=>{paused=!clip.paused;if(paused)clip.pause();else run()}
+  if(sound)sound.onclick=()=>{
+   clip.muted=!clip.muted
+   if(!clip.muted){paused=false;clip.currentTime=0;run()}
+   update()
+  }
+  update()
+  const observer=new IntersectionObserver(([entry])=>{
+   if(!clip.isConnected)return
+   if(entry.intersectionRatio<.45){clip.pause();clip.muted=true;update()}
+   else if(!paused&&!clip.ended&&!modal.open)run()
+  },{threshold:[0,.45]})
+  observer.observe(frame)
+  releaseDemo=()=>{observer.disconnect();clip.pause();clip.removeAttribute('src');clip.load()}
+  frame.onclick=()=>{clip.pause();popup('<div class="wide50"><img src="'+img(i)+'" alt="'+heads[i]+'"></div>')}
+  $('#module .module-copy button').onclick=()=>{
+   clip.pause();stop()
+   popup('<div class="wide50"><p>'+heads[i]+'</p><video controls autoplay playsinline src="'+src+'"></video><div class="path92" id="video92"></div></div>')
+   const b=$('#copy .hero-buttons .btn').cloneNode(true)
+   b.dataset.spot='video';b.onclick=()=>modal.close();$('#video92').append(b)
+  }
  }
  show(0)
  $('#module').insertAdjacentHTML('afterend','<div id="mini50"><b>'+L('Explora una jugada ilustrativa','Explore a sample play')+'</b>'+btn(L('Abrir iPad interactivo','Open interactive iPad'),'demo',true)+'<button id="compareNow"></button></div>')
