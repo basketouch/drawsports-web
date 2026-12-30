@@ -76,6 +76,7 @@
   }
 
   function pageKind() {
+    if (document.body?.dataset.view === "planes") return "pricing";
     var path = (window.location.pathname || "/").toLowerCase();
     if (path === "/" || path === "/en" || path === "/en/") return "home";
     if (path.indexOf("/pro/planes") === 0) return "pricing";
@@ -131,6 +132,7 @@
     } catch (_) {}
   }
 
+  window.addEventListener("drawsports:pricing", function(){if(started)send("pricing_viewed",{plan_context:"unknown"});});
   function start() {
     if (started || !consented() || !config()) return;
     started = true;
@@ -149,10 +151,10 @@
         if (target) {
           var href = target.getAttribute("href") || "";
           if (href.includes("l=en-GB"))return;
-          if (href.indexOf("apps.apple.com") !== -1) {
+          if (href.includes("apps.apple.com/") && href.includes("id6756434573")) {
             send("download_clicked", { page_kind: kindNow });
             send("cta_clicked", { cta_name: "download", page_kind: kindNow });
-          } else if (href.includes("cutsports.app/pricing") || href.includes("/pro/planes")) {
+          } else if ((href.includes("cutsports.app/") && href.includes("/pricing")) || href.includes("/pro/planes")) {
             send("cta_clicked", { cta_name: "pricing", page_kind: kindNow });
           }
         }

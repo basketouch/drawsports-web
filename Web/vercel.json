@@ -8,23 +8,53 @@
   ],
   "redirects": [
     {
+      "source": "/pro/planes",
+      "destination": "/?section=pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pro/planes/",
+      "destination": "/?section=pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pro/planes/index.html",
+      "destination": "/?section=pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pro/planes/en",
+      "destination": "/en/?section=pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pro/planes/en/",
+      "destination": "/en/?section=pricing",
+      "permanent": false
+    },
+    {
+      "source": "/pro/planes/en/index.html",
+      "destination": "/en/?section=pricing",
+      "permanent": false
+    },
+    {
       "source": "/pro",
-      "destination": "/pro/planes/",
+      "destination": "/?section=pricing",
       "permanent": false
     },
     {
       "source": "/pro/",
-      "destination": "/pro/planes/",
+      "destination": "/?section=pricing",
       "permanent": false
     },
     {
       "source": "/pro/en",
-      "destination": "/pro/planes/en/",
+      "destination": "/en/?section=pricing",
       "permanent": false
     },
     {
       "source": "/pro/en/",
-      "destination": "/pro/planes/en/",
+      "destination": "/en/?section=pricing",
       "permanent": false
     },
     {

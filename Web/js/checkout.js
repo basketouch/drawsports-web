@@ -1,5 +1,5 @@
 /**
- * Checkout de DrawSports PRO con Paddle.
+ * Checkout de DrawSports con Paddle.
  *
  * Planes 1/3/5 licencias y add-on para quien ya tiene CutSports Pro activo.
  */
@@ -22,7 +22,7 @@
 
   var t = esEN
     ? {
-        title: "Buy DrawSports PRO",
+        title: "Club purchase",
         addonTitle: "Add DrawSports to your CutSports Pro",
         lead: "Enter the email you will use to sign in to DrawSports. Your licence is tied to it.",
         addonLead:
@@ -35,14 +35,14 @@
         invalid: "Enter a valid email.",
         checking: "Checking your licence…",
         addonNoPro: "You need an active CutSports Pro licence with this email.",
-        addonHasDrawsports: "You already have DrawSports PRO with this email.",
+        addonHasDrawsports: "You already have DrawSports with this email.",
         addonUnavailable: "Write to help@basketouch.com and we will help you.",
         addonError: "We could not verify your licence. Try again.",
         openPanel: "Open panel",
         packLink: "See Mac + iPad pack",
       }
     : {
-        title: "Comprar DrawSports PRO",
+        title: "Compra para clubes",
         addonTitle: "Añade DrawSports a tu CutSports Pro",
         lead: "Escribe el email con el que entrarás en DrawSports. Tu licencia queda ligada a él.",
         addonLead:
@@ -55,7 +55,7 @@
         invalid: "Introduce un email válido.",
         checking: "Comprobando tu licencia…",
         addonNoPro: "Necesitas CutSports Pro activo con este email.",
-        addonHasDrawsports: "Ya tienes DrawSports PRO con este email.",
+        addonHasDrawsports: "Ya tienes DrawSports con este email.",
         addonUnavailable: "Escríbenos a help@basketouch.com y te ayudamos.",
         addonError: "No pudimos comprobar tu licencia. Inténtalo de nuevo.",
         openPanel: "Abrir panel",
@@ -182,6 +182,7 @@
     plazasActuales = esAddon ? 1 : plazas;
     crearModal();
     setModalCopy(esAddon);
+    if (!esAddon) tituloEl.textContent += " · " + plazas + (esEN ? " licences" : " licencias");
     aviso.hidden = true;
     campo.value = emailValido(emailPrevio) ? emailPrevio : "";
     modal.hidden = false;
@@ -205,6 +206,7 @@
       .then(function () {
         Paddle.Checkout.open({
           items: [{ priceId: priceId, quantity: 1 }],
+          settings: { locale: esEN ? "en" : "es" },
           customer: { email: email },
           customData: Object.assign(
             {
@@ -226,7 +228,7 @@
 
   function checkAddonEligibility(email) {
     if (!config.supabaseUrl || !config.supabaseAnonKey) {
-      return Promise.resolve({ ok: true, eligible_for_addon: true, reason: "eligible" });
+      return Promise.reject(new Error("eligibility_unavailable"));
     }
     var url =
       String(config.supabaseUrl).replace(/\/$/, "") +
@@ -291,13 +293,14 @@
     abrirPaddle(precioDe(plazasActuales), valor, plazasActuales);
   }
 
-  var emailPrevio = (params.get("email") || "").trim().toLowerCase();
+  var emailPrevio = params.get("addon")==="1" ? (params.get("email") || "").trim().toLowerCase() : "";
 
   botones.forEach(function (boton) {
     var plazas = parseInt(boton.getAttribute("data-plan-seats"), 10);
     if (!listo || !precioDe(plazas)) return;
     var comprar = document.createElement("button");
     comprar.type = "button";
+    comprar.setAttribute("data-plan-seats",String(plazas));
     comprar.className = boton.className;
     comprar.textContent = boton.getAttribute("data-plan-label") || boton.textContent;
     comprar.addEventListener("click", function () {

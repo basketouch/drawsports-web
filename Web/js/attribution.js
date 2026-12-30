@@ -29,6 +29,7 @@
     var attr = read();
     try {
       var params = new URLSearchParams(window.location.search || "");
+      if (normalize(params.get("utm_campaign")) || normalize(params.get("utm_source"))) attr = {};
       UTM_KEYS.forEach(function (key) {
         var value = normalize(params.get(key));
         if (value) attr[key] = value;
@@ -70,6 +71,7 @@
     }
     var host = url.hostname.toLowerCase();
     if (host === "apps.apple.com") {
+      if (!url.pathname.includes("id6756434573") || url.searchParams.has("l")) return;
       if (!url.searchParams.has("ct")) url.searchParams.set("ct", appStoreCampaign());
     } else if (host === window.location.hostname || host === "drawsports.app" || host === "cutsports.app") {
       UTM_KEYS.forEach(function (key) {
@@ -81,6 +83,7 @@
     link.setAttribute("href", url.toString());
   }
 
+  document.addEventListener("click", function(e){var a=e.target.closest("a[href]"); if(a)decorate(a);},true);
   function run() {
     Array.prototype.forEach.call(document.querySelectorAll("a[href]"), decorate);
   }
