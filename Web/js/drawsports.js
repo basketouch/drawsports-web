@@ -333,14 +333,14 @@ function proposal(){
  const tabs=$('#novedades .tabs')
  tabs.innerHTML=names.map(n=>'<button>'+n+'</button>').join('')
  const demos=[
-  ['01-Freeze-1x',12],['02-Tracking',4],['03-Video-Analysis-1x',12.5],
-  ['04-Projection-1x',12],['05-Whiteboard-1x',11],
-  ['06-Voice-1x-'+L('ES','EN'),14],['07-Export-1x',12]
+  ['01-Freeze',19],['02-Tracking',17],['03-Analysis',17.8],
+  ['04-Projection',20],['05-Whiteboard',20],
+  ['06-Voice',19.2],['07-Export',19]
  ]
  let releaseDemo=()=>{}
  function show(i){
   releaseDemo()
-  const [file,duration]=demos[i],src='/media/tools/'+file+'.mp4?v=7'
+  const [file,duration]=demos[i],src='/media/tools/'+file+'-'+L('ES','EN')+'.mp4'
   Array.from(tabs.children).forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.onclick=()=>show(k)})
   const seconds=L(String(duration).replace('.',',')+' s',duration+'s')
   $('#module').innerHTML='<div class="module-media"><button style="position:relative"><img src="'+img(i)+'" alt="'+heads[i]+'" style="aspect-ratio:4/3;object-fit:contain"><video muted playsinline preload="none" aria-hidden="true" data-tracked="1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#08090d;pointer-events:none;opacity:0;border-radius:10px"></video></button><small>0'+(i+1)+' / 07 · '+L('Ampliar captura','Enlarge screenshot')+' ↗</small></div><div class="module-copy"><h3>'+heads[i]+'</h3><p>'+desc[i]+'</p><button class="btn btn-primary">▷ '+L('Ver vídeo · ','Watch video · ')+seconds+'</button></div>'
