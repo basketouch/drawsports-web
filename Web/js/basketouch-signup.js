@@ -53,7 +53,7 @@
       for (const k of ["utm_source","utm_medium","utm_campaign","utm_content"]) {
         body[k] = params.get(k) || stored[k] || undefined;
       }
-      const response = await fetch("/api/waitlist", { method:"POST", headers:{"Content-Type":"application/json"},
+      const response = await fetch("/api/waitlist", { method:"POST", headers:window.drawLeadHeaders ? await window.drawLeadHeaders(form, "waitlist") : {"Content-Type":"application/json"},
         body: JSON.stringify(body) });
       if (!response.ok || (await response.json()).ok !== true) throw Error();
       form.reset();

@@ -33,6 +33,11 @@ const priceAddon = limpio(process.env.PADDLE_PRICE_DRAWSPORTS_ADDON);
 const supabaseUrl = limpio(process.env.SUPABASE_URL);
 const supabaseAnonKey = limpio(process.env.SUPABASE_ANON_KEY);
 
+const turnstileSiteKey = limpio(process.env.TURNSTILE_SITE_KEY);
+if (Boolean(turnstileSiteKey) !== Boolean(limpio(process.env.TURNSTILE_SECRET_KEY))) {
+  throw new Error("Turnstile requiere TURNSTILE_SITE_KEY y TURNSTILE_SECRET_KEY juntas.");
+}
+
 const sinToken = !token || /XXXX/i.test(token);
 
 const contenido = `// Auto-generado por scripts/generate-config.js — no editar a mano
@@ -43,6 +48,7 @@ window.DRAWSPORTS_CONFIG = {
   priceAddon: ${JSON.stringify(priceAddon)},
   supabaseUrl: ${JSON.stringify(supabaseUrl)},
   supabaseAnonKey: ${JSON.stringify(supabaseAnonKey)},
+  turnstileSiteKey: ${JSON.stringify(turnstileSiteKey)},
   panelUrl: "https://panel.drawsports.app/",
   helpEmail: "help@basketouch.com",
 };

@@ -1,3 +1,4 @@
+const verifyTurnstile = require("../lib/turnstile");
 const { createHmac } = require("node:crypto");
 const limits = new Map();
 const fields = ["utm_source","utm_medium","utm_campaign","utm_content"];
@@ -28,6 +29,8 @@ module.exports=async function handler(req,res) {
     data.email=b.email.trim().toLowerCase();data.name=b.name.trim().normalize("NFC");
     if(data.email.length>254||!/^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/.test(data.email)||
        !/^\p{L}[\p{L}\p{M} ’'.·-]{0,59}$/u.test(data.name))return reply(400);
+    const verification = await verifyTurnstile(req, "ipad");
+    if (verification !== 200) return reply(verification);
     data.id=createHmac("sha256",key).update(JSON.stringify([b.kind,data.email,b.lang,b.id])).digest("hex");
   }else{
     if(b.consent!==true||Object.keys(b).some(k=>!["kind","action","lang","id","consent","session_id","tags"].includes(k)))return reply(400);

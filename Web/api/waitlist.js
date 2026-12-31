@@ -1,3 +1,4 @@
+const verifyTurnstile = require("../lib/turnstile");
 const { createHmac, randomUUID } = require("node:crypto");
 const project = "drawsports";
 const list = "drawsports-5-acceso-prioritario";
@@ -29,6 +30,8 @@ module.exports = async function waitlist(req, res) {
   if(!["waitlist","club","academy"].includes(kind))return fail(400,"kind");
   const club=typeof b.club==="string"?b.club.trim().normalize("NFC"):"";
   if(kind==="club"&&(!club||club.length>90||/[\x00-\x1f<>]/.test(club)||!["3","5","6+"].includes(b.seats)))return fail(400,"club");
+  const verification = await verifyTurnstile(req, kind);
+  if (verification !== 200) return fail(verification, "verification_failed");
   const common=kind==="waitlist"&&b.common===true;
   const eventId = createHmac("sha256", key).update(JSON.stringify(kind==="waitlist"?[project,email,language,requestId,common]:[project,email,language,requestId,kind,club,b.seats])).digest("hex");
   const payload = kind==="waitlist"?{ contact_list: list, funnel: "waitlist", notice: list + "-v1-" + language }:
