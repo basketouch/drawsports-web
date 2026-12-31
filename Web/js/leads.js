@@ -87,7 +87,7 @@ function bindLead(form,kind,seats,en){
       const consent=window.DrawSportsConsent?.accepted()===true
       const packet=ipad?{kind,name,email:body.email,website:body.website,lang:body.language,id:body.requestId,
         requested:true,consent,tags:consent?stored:{}}:body
-      const response = await fetch(ipad?"/api/drawsports":"/api/waitlist", { method:"POST", headers:{"Content-Type":"application/json"},
+      const response = await fetch(ipad?"/api/drawsports":"/api/waitlist", { method:"POST", headers:await window.drawLeadHeaders(form, kind),
         body: JSON.stringify(packet) });
       if (!response.ok || (await response.json()).ok !== true) throw Error();
       if(kind!=="waitlist"){
